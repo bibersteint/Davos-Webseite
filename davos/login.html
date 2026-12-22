@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de-CH"><head><!--meta--></head>
+<body class="locked">
+  <main class="gate">
+    <div class="gate-poster">
+      <div class="mini-brand"><i data-icon="MountainSnow"></i> Biberstein IT</div>
+      <h1>Davos <em>2026</em></h1>
+    </div>
+    <div class="gate-bottom">
+      <div class="gate-intro"><h2>Willkommen in Davos</h2><p>Mit dem Gruppenpasswort öffnest du unsere Reiseseite.</p></div>
+      <form method="post" action="/davos/login" class="entry">
+        <input type="text" hidden name="username" value="Davos" autocomplete="username">
+        <label for="password">Davos-Passwort</label>
+        <div class="pw"><input type="password" autocomplete="current-password" required maxlength="256" name="password" id="password"><button id="reveal" type="button" aria-label="Passwort anzeigen"><i data-icon="Eye"></i></button></div>
+        <!--message-->
+        <button class="primary fill" type="submit"><i data-icon="LockKeyhole"></i> Anmelden</button>
+      </form>
+    </div>
+  </main>
+  <div class="under"><a href="/">Biberstein IT</a><button type="button" class="plain" id="install"><i data-icon="Smartphone"></i> App installieren</button></div>
+  <!--install-->
+</body></html>

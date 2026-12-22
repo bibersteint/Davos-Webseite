@@ -1,0 +1,116 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hotel Strela",
+        "adresse": "Obere Strasse 39, Davos Platz",
+        "route": "https://www.google.com/maps/dir/?api=1&destination=Hotel+Strela%2C+Obere+Strasse+39%2C+7270+Davos+Platz%2C+Schweiz&destination_place_id=ChIJJzb1vgGkhEcRzUzRRX1QNs0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.819175,
+          46.795887
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bahnhof Davos Platz",
+        "adresse": "Rhätische Bahn · Davos Platz",
+        "route": "https://www.google.com/maps/dir/?api=1&destination=46.791775%2C9.821014",
+        "zu_fuss_ab_hotel": "https://www.google.com/maps/dir/?api=1&destination=46.791775%2C9.821014&origin=46.795887%2C9.819175&travelmode=walking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.821014,
+          46.791775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jakobshornbahn",
+        "adresse": "Talstation · Brämabüelstrasse 11, Davos Platz",
+        "route": "https://www.google.com/maps/dir/?api=1&destination=46.791672%2C9.822188",
+        "zu_fuss_ab_hotel": "https://www.google.com/maps/dir/?api=1&destination=46.791672%2C9.822188&origin=46.795887%2C9.819175&travelmode=walking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.822188,
+          46.791672
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Schatzalpbahn",
+        "adresse": "Talstation · Promenade 63, Davos Platz",
+        "route": "https://www.google.com/maps/dir/?api=1&destination=46.797268%2C9.82127",
+        "zu_fuss_ab_hotel": "https://www.google.com/maps/dir/?api=1&destination=46.797268%2C9.82127&origin=46.795887%2C9.819175&travelmode=walking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.82127,
+          46.797268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Eisstadion Davos",
+        "adresse": "Spengler Cup · Eisbahnstrasse 5, Davos Platz",
+        "route": "https://www.google.com/maps/dir/?api=1&destination=46.798397%2C9.825463",
+        "zu_fuss_ab_hotel": "https://www.google.com/maps/dir/?api=1&destination=46.798397%2C9.825463&origin=46.795887%2C9.819175&travelmode=walking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.825463,
+          46.798397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Parsennbahn",
+        "adresse": "Talstation · Promenade 157, Davos Dorf",
+        "route": "https://www.google.com/maps/dir/?api=1&destination=46.808403%2C9.838383",
+        "zu_fuss_ab_hotel": "https://www.google.com/maps/dir/?api=1&destination=46.808403%2C9.838383&origin=46.795887%2C9.819175&travelmode=walking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.838383,
+          46.808403
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bahnhof Davos Dorf",
+        "adresse": "Rhätische Bahn · Davos Dorf",
+        "route": "https://www.google.com/maps/dir/?api=1&destination=46.809555%2C9.841829",
+        "zu_fuss_ab_hotel": "https://www.google.com/maps/dir/?api=1&destination=46.809555%2C9.841829&origin=46.795887%2C9.819175&travelmode=walking"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.841829,
+          46.809555
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102e54">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Davos verwalten · Privat</title>
+<link rel="icon" href="/davos/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/davos/base.css">
+<link rel="stylesheet" href="admin.css">
+<script type="module" src="admin.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="/privat"><img src="/davos/icon.svg" width="42" height="42" alt="">Privat</a>
+  <span class="crumb">Davos verwalten</span>
+  <nav><a href="/davos/"><i data-i="MountainSnow"></i>Reiseseite</a>
+    <form action="/privat/logout" method="post"><button class="plain" aria-label="Von Privat abmelden" title="Von Privat abmelden"><i data-i="LogOut"></i><span>Abmelden</span></button></form>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="summit">
+    <div class="overline"><i data-i="ShieldCheck"></i>Administration</div>
+    <h1>Davos 2026</h1>
+    <p>Sichere eure Fotos und alle Reiseeinträge<br class="wide"> mit Excel und einem Offline-Album.</p>
+    <button type="button" data-dl="all" class="snow" disabled><i data-i="Download"></i>Gesamtsicherung <span>ZIP</span></button>
+  </section>
+  <div class="row toolbar"><div><span id="stamp" role="status">Daten werden geladen …</span></div>
+    <button id="refresh" class="plain"><i data-i="RefreshCw"></i>Aktualisieren</button></div>
+  <noscript><p>Bitte aktiviere JavaScript, um Davos zu verwalten.</p></noscript>
+  <div id="notice" role="status" hidden></div>
+  <div id="job" hidden><div><strong id="jobtext"></strong><progress id="jobbar" aria-label="Downloadfortschritt"></progress></div><button id="abort">Abbrechen</button></div>
+  <div class="grid">
+    <div class="column">
+      <section class="card">
+        <h2>Einzeldownloads</h2>
+        <button class="file" data-dl="album" disabled>
+          <span class="square"><i data-i="Images"></i></span>
+          <span>Fotoalbum <small id="albumHint">Alle Fotos als ZIP</small></span>
+          <i data-i="Download"></i>
+        </button>
+        <button class="file" data-dl="excel" disabled>
+          <span class="square green"><i data-i="Table2"></i></span>
+          <span>Excel-Datei <small>Pinnwand, Ausgaben, Salden, Programm und Packlisten</small></span>
+          <i data-i="Download"></i>
+        </button>
+        <p class="privacy"><i data-i="LockKeyhole"></i>Bewahre die Downloads privat auf. Die Dateien sind unverschlüsselt.</p>
+      </section>
+      <section class="card storage">
+        <div class="row"><h2>Speicher</h2><button type="button" id="about" aria-label="Hinweise zum Speicher" class="plain"><i data-i="CircleHelp"></i></button></div>
+        <div id="stats">
+          <div class="row"><span>Fotoalbum</span><b id="albumSize">–</b></div>
+          <progress id="quota" value="0" max="300" aria-label="Anzahl Fotos"></progress>
+          <p id="count" class="hint">–</p>
+          <div class="row stat"><span>Reiseeinträge</span><b id="dataSize">–</b></div>
+          <div class="row stat"><span>Feste Medien</span><b id="mediaSize">–</b></div>
+        </div>
+      </section>
+    </div>
+    <section class="card rights">
+      <div class="row"><h2>Löschrechte</h2><i data-i="ShieldCheck"></i></div>
+      <p id="accessSummary">Berechtigungen werden geladen …</p>
+      <form id="rights">
+        <fieldset disabled>
+          <legend>Wer darf löschen?</legend>
+          <div id="controls"></div>
+          <div class="row rights-actions"><button type="button" class="plain" id="restrict">Alle auf «Nur ich»</button><button class="primary" id="apply" disabled>Speichern</button></div>
+        </fieldset>
+        <p id="rightsStatus" role="status"></p>
+      </form>
+      <p class="hint">«Nur ich» erfordert deinen Privat-Zugang. Bei «Gruppe» dürfen alle mit dem Davos-Passwort auch fremde Einträge löschen. Beim Treffpunkt gilt das ebenfalls fürs Ändern.</p>
+    </section>
+  </div>
+  <section class="card content">
+    <div class="row"><h2>Inhalte verwalten</h2><span id="number"></span></div>
+    <div id="tabs" role="group" aria-label="Art der Einträge"></div>
+    <div id="items" aria-live="polite"></div>
+    <div id="pages" hidden><button id="prev">Zurück</button><span id="position"></span><button id="next">Weiter</button></div>
+  </section>
+  <footer>26. – 28. Dezember 2026 · Davos Platz<a href="/privat">Zurück zu Privat</a></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="row"><h2 id="dialogTitle"></h2><button class="round" id="close" aria-label="Schliessen"><i data-i="X"></i></button></div>
+  <div id="body"></div>
+</dialog>
+</body>
+</html>

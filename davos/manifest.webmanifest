@@ -1,0 +1,32 @@
+{
+  "name": "Davos 2026",
+  "short_name": "Davos",
+  "description": "Unser Winterwochenende in Davos",
+  "lang": "de-CH",
+  "id": "/davos/",
+  "start_url": "/davos/",
+  "scope": "/davos/",
+  "display": "standalone",
+  "theme_color": "#102e54",
+  "background_color": "#f1f5fa",
+  "icons": [
+    {
+      "src": "/davos/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/davos/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/davos/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<article class="card town-panel" aria-labelledby="town-title">
+  <div class="row title">
+    <h2 id="town-title">Davos-Karte</h2>
+    <button type="button" class="soft" id="town-reset"><i data-icon="Expand"></i>Alle Orte</button>
+  </div>
+  <div class="town-layout">
+    <div class="town-picker">
+      <label for="town-choice">Ziel wählen</label>
+      <select id="town-choice"></select>
+      <div id="town-list" role="group" aria-label="Orte auf der Karte"></div>
+    </div>
+    <div class="town-frame">
+      <div id="town-map" role="region" aria-label="Davos mit Hotel, Bahnhöfen, Talstationen und Eisstadion"></div>
+      <div class="town-attribution"><a href="https://www.swisstopo.admin.ch/" target="_blank" rel="noopener noreferrer">© swisstopo</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a></div>
+    </div>
+  </div>
+  <p id="town-error" role="status" hidden>Der Kartenausschnitt konnte nicht vollständig geladen werden. Die Ortsauswahl und Routen funktionieren weiterhin. <button class="plain" id="town-retry" type="button">Erneut laden</button></p>
+  <div class="town-details">
+    <div aria-live="polite" aria-atomic="true"><h3 id="town-place">Hotel Strela</h3><p id="town-address">Obere Strasse 39, Davos Platz</p></div>
+    <div class="town-routes">
+      <a id="town-walk" class="btn" hidden target="_blank" rel="noopener noreferrer"><i data-icon="Route"></i>Zu Fuss ab Hotel</a>
+      <a id="town-route" class="btn primary" target="_blank" rel="noopener noreferrer"><i data-icon="Navigation"></i>Route in Google Maps</a>
+    </div>
+  </div>
+</article>

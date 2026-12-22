@@ -1,0 +1,176 @@
+{
+  "stand": "2026-12-22",
+  "quelle": "https://biberstein-it.com/davos/",
+  "website_version": 14,
+  "zeitzone": "Europe/Zurich",
+  "hotel": {
+    "name": "Hotel Strela",
+    "adresse": "Obere Strasse 39, 7270 Davos Platz",
+    "telefon": "+41814176590",
+    "website": "https://www.davosklostersmountains.ch/de/hotels/uebersicht/Hotel-Strela_a_10",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=Hotel+Strela%2C+Obere+Strasse+39%2C+7270+Davos+Platz%2C+Schweiz&destination_place_id=ChIJJzb1vgGkhEcRzUzRRX1QNs0",
+    "check_in": null,
+    "check_in_hinweis": "Gemäss Buchungsbestätigung",
+    "check_out": "11:00",
+    "parkplatz_chf_pro_nacht": 20,
+    "parkplatz_hinweis": "Je nach Verfügbarkeit",
+    "wellness": [
+      "Sauna",
+      "Erlebnisdusche",
+      "Ruheraum"
+    ]
+  },
+  "tage": [
+    {
+      "datum": "2026-12-26",
+      "wochentag": "Samstag",
+      "vorschlag": "Anreise und gemeinsames Nachtessen",
+      "anlass": null,
+      "spengler_cup": {
+        "15:10": "SCL Tigers – Adler Mannheim",
+        "20:15": "Frölunda HC – U.S. Collegiate Selects"
+      }
+    },
+    {
+      "datum": "2026-12-27",
+      "wochentag": "Sonntag",
+      "vorschlag": "Skifahren und Après-Ski",
+      "anlass": "Christians Geburtstag",
+      "spengler_cup": {
+        "15:10": "Ilves Tampere – Verlierer Spiel 1",
+        "20:15": "HC Davos – Verlierer Spiel 2"
+      }
+    },
+    {
+      "datum": "2026-12-28",
+      "wochentag": "Montag",
+      "vorschlag": "Letzte Abfahrt und Heimreise",
+      "anlass": null,
+      "spengler_cup": {
+        "15:10": "Sieger Spiel 1 – Ilves Tampere",
+        "20:15": "Sieger Spiel 2 – HC Davos"
+      }
+    }
+  ],
+  "packliste": [
+    "Ski & Stöcke",
+    "Skischuhe",
+    "Helm & Skibrille",
+    "Handschuhe",
+    "Skijacke & Skihose",
+    "Thermowäsche",
+    "Mütze & Schal",
+    "Sonnencreme",
+    "Ausweis & Karten",
+    "Ladekabel",
+    "Kulturbeutel",
+    "Kleider für den Abend",
+    "Badehosen"
+  ],
+  "spengler_cup": "https://www.spenglercup.ch/de/das-turnier/spiele-tabellen",
+  "wetter": {
+    "prognose": "https://www.davos.ch/informieren/news-aktuelles/wetterprognosen",
+    "datenquelle": "https://open-meteo.com/",
+    "berg_m": 2500,
+    "tal_m": 1560,
+    "skitag": [
+      "09:00",
+      "16:00"
+    ],
+    "anzeige": [
+      "09:00",
+      "11:00",
+      "13:00",
+      "15:00"
+    ],
+    "vornacht": [
+      "18:00",
+      "08:00"
+    ]
+  },
+  "links": {
+    "ski": [
+      {
+        "titel": "Offene Bahnen & Pisten",
+        "beschreibung": "Aktueller Betriebsstatus",
+        "url": "https://www.davos.ch/entdecken/berge-in-davos-klosters/wintersportbericht/anlagen-und-pistenbericht"
+      },
+      {
+        "titel": "Schneebericht",
+        "beschreibung": "Schneehöhe und Neuschnee auf Parsenn",
+        "url": "https://snow.myswitzerland.com/schneebericht/davos-klosters-parsenn-379/"
+      },
+      {
+        "titel": "Pistenpläne",
+        "beschreibung": "Interaktive Karte und Skigebiete",
+        "url": "https://www.davos.ch/aktivitaeten/schneesport/ski-snowboard/pistenplaene"
+      },
+      {
+        "titel": "Live-Webcams",
+        "beschreibung": "Parsenn, Jakobshorn und weitere Berge",
+        "url": "https://www.davosklostersmountains.ch/de/mountains/winter/live-info/webcams"
+      },
+      {
+        "titel": "Skipass kaufen",
+        "beschreibung": "Tickets der Bergbahnen",
+        "url": "https://www.davosklostersmountains.ch/de/mountains/webshop/winter-tickets"
+      },
+      {
+        "titel": "Wintersportbericht",
+        "beschreibung": "Loipen, Schlitteln und Betriebszeiten",
+        "url": "https://www.davos.ch/entdecken/berge-in-davos-klosters/wintersportbericht"
+      }
+    ],
+    "travel": [
+      {
+        "titel": "Route zum Hotel Strela",
+        "beschreibung": "Obere Strasse 39, Davos Platz",
+        "url": "https://www.google.com/maps/dir/?api=1&destination=Hotel+Strela%2C+Obere+Strasse+39%2C+7270+Davos+Platz%2C+Schweiz&destination_place_id=ChIJJzb1vgGkhEcRzUzRRX1QNs0"
+      },
+      {
+        "titel": "Verkehrslage",
+        "beschreibung": "Strassen und Staus beim TCS",
+        "url": "https://www.tcs.ch/de/tools/verkehrsinfo-verkehrslage/aktuelle-lage.php"
+      },
+      {
+        "titel": "Parkplätze",
+        "beschreibung": "Parkhäuser in Davos",
+        "url": "https://www.davos.ch/informieren/gaeste-information/anreise-transport/parkplaetze"
+      },
+      {
+        "titel": "Bahn & Bus",
+        "beschreibung": "Verbindungen im SBB-Fahrplan",
+        "url": "https://www.sbb.ch/de"
+      }
+    ],
+    "eat": [
+      {
+        "titel": "Wellness im Hotel Strela",
+        "beschreibung": "Sauna, Erlebnisdusche und Ruheraum nach dem Skifahren",
+        "url": "https://www.davosklostersmountains.ch/de/hotels/uebersicht/Hotel-Strela_a_10"
+      },
+      {
+        "titel": "Restaurants",
+        "beschreibung": "Tisch reservieren",
+        "url": "https://ferienshop.davos.ch/de/restaurants"
+      },
+      {
+        "titel": "Après-Ski",
+        "beschreibung": "Bars und Nachtleben",
+        "url": "https://www.davos.ch/erleben/kulinarik-nightlife/nightlife-tipps/"
+      },
+      {
+        "titel": "Was läuft?",
+        "beschreibung": "Veranstaltungen in Davos",
+        "url": "https://www.davos.ch/erleben/events"
+      },
+      {
+        "titel": "Eisstadion",
+        "beschreibung": "Route zum Spengler Cup",
+        "url": "https://www.google.com/maps/dir/?api=1&destination=Eisstadion%20Davos%2C%20Eisbahnstrasse%205%2C%20Davos"
+      }
+    ]
+  },
+  "orte": "orte.geojson",
+  "notfalldienste": "https://www.davos.ch/informieren/notfallnummern"
+}

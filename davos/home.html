@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de-CH">
+<head><!--meta-->
+<link rel="stylesheet" href="/davos/app.css">
+<script defer src="/davos/app.js"></script></head>
+<body>
+<canvas id="rain" aria-hidden="true" hidden></canvas>
+<header class="mast"><div class="wrap row">
+  <a href="#reise" class="logo"><img src="/davos/icon.svg" width="42" height="42" alt="">Davos <span>2026</span></a>
+  <div class="tools">
+    <button class="matrix-toggle" type="button" id="matrix" aria-pressed="false"><i data-icon="CodeXml"></i> <span>Spezieller Hintergrund für Christian</span><b aria-hidden="true"></b></button>
+    <button class="plain" id="install" aria-label="App installieren"><i data-icon="Smartphone"></i><span>App installieren</span></button>
+    <button class="sos" data-pop="notfall"><i data-icon="HeartPulse"></i> Notfall</button>
+    <form method="post" action="/davos/logout"><button aria-label="Von Davos abmelden" title="Abmelden" class="plain"><i data-icon="LogOut"></i></button></form>
+  </div>
+</div></header>
+<div class="wrap">
+  <section class="hero" aria-label="Skitage in Davos">
+    <div class="hero-text">
+      <div class="kicker"><span class="swiss" aria-hidden="true"></span> Graubünden · Schweiz</div>
+      <h1>Davos</h1>
+      <div class="trip-date">26. – 28. Dezember 2026</div>
+      <p>Vier Freunde, drei Tage und hoffentlich<br> nur ein Zimmer 11!</p>
+    </div>
+    <div class="counter"><i data-icon="CalendarDays"></i><span id="countdown">3 Tage · 2 Nächte</span></div>
+  </section>
+  <nav aria-label="Reisebereiche" class="nav" id="nav">
+    <a href="#reise"><i data-icon="CalendarDays"></i>Übersicht</a>
+    <a href="#berg"><i data-icon="MountainSnow"></i>Wetter &amp; Ski</a>
+    <a href="#ort"><i data-icon="MapPinned"></i>Vor Ort</a>
+    <a href="#film"><i data-icon="Clapperboard"></i>Film &amp; Fotos</a>
+    <a href="#kosten"><i data-icon="Wallet"></i>Kosten</a>
+    <a href="#wand"><i data-icon="MessageSquareText"></i>Pinnwand<span class="bubble" id="noteCount" hidden></span></a>
+  </nav>
+  <noscript><p>Bitte aktiviere JavaScript, um die Reise zu öffnen.</p></noscript>
+  <div id="status" hidden role="status"></div>
+  <main id="main">
+    <section data-page="reise" class="layout">
+      <div class="stack">
+        <article class="card agenda">
+          <div class="row title"><h2>Unsere Skitage</h2><button class="soft" data-pop="plan"><i data-icon="Plus"></i>Termin</button></div>
+          <div id="days"></div>
+          <div class="legend"><span>Aus Toms Kalender</span><span>Vorschlag</span><span>Von uns</span></div>
+        </article>
+        <article class="card pair" aria-labelledby="hotelName">
+          <section class="stay">
+            <figure>
+              <img src="/davos/media/hotel.jpg" width="720" height="450" alt="Das Hotel Strela im Schnee mit dem Stern über dem Eingang" loading="lazy">
+              <figcaption>© Davos Klosters Mountains</figcaption>
+            </figure>
+            <div>
+              <h2 id="hotelName">Hotel Strela</h2>
+              <p>Obere Strasse 39<br>7270 Davos Platz</p>
+              <a class="hotel-phone" href="tel:+41814176590" aria-label="Hotel Strela anrufen, 081 417 65 90"><i data-icon="Phone"></i>081 417 65 90</a>
+              <div class="stay-actions">
+                <a id="hotelRoute" class="btn primary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hotel+Strela%2C+Obere+Strasse+39%2C+7270+Davos+Platz%2C+Schweiz&amp;destination_place_id=ChIJJzb1vgGkhEcRzUzRRX1QNs0"><i data-icon="Navigation"></i>Route zum Hotel</a>
+                <a id="hotelWebsite" target="_blank" rel="noopener noreferrer" href="https://www.davosklostersmountains.ch/de/hotels/uebersicht/Hotel-Strela_a_10">Hotelwebsite</a>
+              </div>
+            </div>
+          </section>
+          <div class="arrival">
+            <div class="tagicon"><i data-icon="BedDouble"></i></div>
+            <h3>Aufenthalt</h3>
+            <p>Check-in gemäss Buchungsbestätigung<br>Check-out bis 11.00 Uhr</p>
+            <p>Wellness im Haus mit Sauna, Erlebnisdusche und Ruheraum.</p>
+            <p>Parkplatz CHF 20 pro Nacht, je nach Verfügbarkeit.</p>
+          </div>
+          <div id="meeting"></div>
+        </article>
+        <article class="card pack"><div class="row title"><h2>Packliste</h2><span id="packcount"></span></div>
+          <label class="identity">Für wen?<select id="packperson" class="person"></select></label>
+          <div class="progress"><div id="progress"></div></div><div id="checks"></div>
+        </article>
+      </div>
+      <div class="stack">
+        <article class="card weather-now"><div class="row"><h2>Wetter in Davos</h2><span id="current-symbol"></span></div>
+          <p hidden class="error" id="current-warning" role="status"></p><div id="current"><p>Wetterdaten werden geladen …</p></div>
+          <a href="#berg" class="more">Prognose &amp; Pisten <i data-icon="ChevronRight"></i></a>
+        </article>
+        <article class="card"><div class="title row"><h2>Wir vier</h2><span class="sub">WhatsApp</span></div>
+          <div id="people">
+          <a class="contact" aria-label="WhatsApp mit Christian öffnen" rel="noreferrer noopener" target="_blank" href="https://wa.me/__MOBILE0__"><span class="avatar face0"><img alt="" src="/davos/media/christian.webp"></span><strong>Christian</strong><span class="whats"><i data-icon="MessageCircle"></i></span></a>
+<a class="contact" aria-label="WhatsApp mit Evelin öffnen" rel="noreferrer noopener" target="_blank" href="https://wa.me/__MOBILE1__"><span class="avatar face1"><img alt="" src="/davos/media/evelin.webp"></span><strong>Evelin</strong><span class="whats"><i data-icon="MessageCircle"></i></span></a>
+<a class="contact" aria-label="WhatsApp mit Roger öffnen" rel="noreferrer noopener" target="_blank" href="https://wa.me/__MOBILE2__"><span class="avatar face2"><img alt="" src="/davos/media/roger.webp"></span><strong>Roger</strong><span class="whats"><i data-icon="MessageCircle"></i></span></a>
+<a class="contact" aria-label="WhatsApp mit Tom öffnen" rel="noreferrer noopener" target="_blank" href="https://wa.me/__MOBILE3__"><span class="avatar face3"><img alt="" src="/davos/media/tom.webp"></span><strong>Tom</strong><span class="whats"><i data-icon="MessageCircle"></i></span></a>
+          </div>
+        </article>
+        <a href="#film" class="teaser"><img src="/davos/media/poster.webp" alt="Ein Toast im Davoser Hotel"><div class="cover"><span class="play"><i data-icon="Play"></i></span><span><small>Unser Film · 3 Min.</small><strong>Zimmer 11</strong></span></div></a>
+        <a href="#wand" class="card last-note"><h3><i data-icon="Pin"></i> Pinnwand</h3><p id="recentNote">Nachricht hinterlassen</p></a>
+      </div>
+    </section>
+    <section data-page="berg" hidden class="stack">
+      <article class="card weather-panel">
+        <div class="row title"><h2>Wetter am Berg und im Tal</h2>
+          <button class="soft" id="reload" aria-label="Wetter aktualisieren" title="Wetter aktualisieren"><i data-icon="RefreshCw"></i><span>Aktualisieren</span></button>
+          <button class="soft" id="back-live" hidden>Zur Prognose</button>
+        </div>
+        <div class="seg" role="group" aria-label="Wetteransicht">
+          <button id="forecast-trip" aria-controls="live-weather">26. – 28. Dezember</button>
+          <button id="forecast-now" aria-controls="live-weather">Ab heute</button>
+          <button id="forecast-wish" aria-controls="wish-weather"><i data-icon="Sun"></i>Wunschwetter</button>
+        </div>
+        <div id="live-weather">
+          <p hidden class="error" id="weather-warning" role="status"></p>
+          <div id="forecast"><p>Prognose wird geladen …</p></div>
+          <details class="ski-method" id="ski-method" hidden>
+            <summary>Wie wird das Skiwetter bewertet?</summary>
+            <p>Die Bewertung bezieht sich auf den <b>Berg auf 2’500 m von 9 bis 16 Uhr</b>. Wir verwenden die Stundenwerte von Open-Meteo in Davoser Ortszeit. Das Symbol zeigt jeweils das häufigste Wetter am Berg und im Tal. Die Zeile unter dem Datum beschreibt den Verlauf am Berg.</p>
+            <ul>
+              <li><b>Ungünstig</b> bei Gewitter, Eisregen, mindestens fünf Nebelwerten, ab 4 mm Niederschlag, 40 km/h Wind oder 70 km/h in Böen.</li>
+              <li><b>Wechselhaft</b> bei weniger als zwei Sonnenstunden, ab drei Nebelwerten, 1 mm Niederschlag, 25 km/h Wind oder 50 km/h in Böen.</li>
+              <li><b>Sehr gut</b> bei mindestens fünf Sonnenstunden, trockenem Wetter ohne Nebel und unter 60 % Niederschlagswahrscheinlichkeit.</li>
+              <li><b>Gut</b> in den übrigen Fällen. Bei fehlenden Daten bleibt die Bewertung offen.</li>
+            </ul>
+            <p>Es gilt die erste passende Stufe. Die Prozentangabe ist die höchste stündliche Wahrscheinlichkeit für Regen oder Schnee. Die Sonnenstunden unter den Symbolen gelten für den ganzen Tag. Die Zeile «Sonne» zeigt davon den Anteil zwischen 9 und 16 Uhr. Der Neuschnee der Nacht zählt vom Vorabend um 18 Uhr bis 8 Uhr morgens und kann sich mit der Tagesmenge überschneiden.</p>
+            <p>Unsere Einschätzung beschreibt das Wetter. Für die aktuelle Pisten- und Lawinensituation beachte die offiziellen Meldungen.</p>
+          </details>
+          <div class="sources"><span id="weatherStamp"></span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a><a href="https://www.davos.ch/informieren/news-aktuelles/wetterprognosen" target="_blank" rel="noopener noreferrer">Wetter Davos</a></div>
+        </div>
+        <!--wish-weather-->
+      </article>
+      <article class="card"><h2>Auf die Piste</h2><div class="links" id="ski"></div></article>
+    </section>
+    <section data-page="ort" hidden class="layout">
+      <!--town-map-->
+      <div class="stack">
+        <article class="card"><h2>Anreise &amp; Verkehr</h2><div class="links" id="travel"></div></article>
+        <article class="card"><h2>Essen &amp; Ausgehen</h2><div class="links" id="eat"></div></article>
+      </div>
+      <div class="stack">
+        <article class="card cup"><p class="eyebrow"><i data-icon="Trophy"></i> Idee für den Abend</p><h2>Spengler Cup 2026</h2>
+          <p>Spiele während unserer Skitage. Im Fanzelt beim Eisstadion gibt es eine Grossleinwand.</p>
+          <div id="games"></div>
+          <a class="btn primary fill" rel="noreferrer" target="_blank" href="https://www.spenglercup.ch/de/das-turnier/spiele-tabellen">Aktueller Spielplan <i data-icon="ExternalLink"></i></a>
+        </article>
+        <button class="btn sos" data-pop="notfall"><i data-icon="HeartPulse"></i> Notfallnummern</button>
+      </div>
+    </section>
+    <section data-page="film" hidden class="stack">
+      <article class="card cinema">
+        <div class="row title flexwrap"><div><p class="eyebrow">Gesamtfilm · 3 Minuten</p><h2>Zimmer 11 · Davos</h2></div>
+          <a class="btn" href="/davos/media/film.mp4?download" download="Zimmer_11_Davos_Gesamtfilm.mp4"><i data-icon="Download"></i>Film speichern</a></div>
+        <video controls playsinline preload="none" id="movie" poster="/davos/media/poster.webp" src="/davos/media/film.mp4" aria-label="Zimmer 11 – Gesamtfilm mit Barabend"></video>
+        <p>Vom Streit ums Bett über das Sesseli bis zu Evelins Auftritt in der Bar.</p>
+      </article>
+      <article class="card"><div class="row title flexwrap"><h2>Unser Fotoalbum</h2><button data-pop="upload" class="primary"><i data-icon="Camera"></i> Fotos hinzufügen</button></div>
+        <div class="gallery" id="photos"></div>
+      </article>
+    </section>
+    <section data-page="kosten" hidden class="layout">
+      <article class="card"><div class="row title flexwrap"><h2>Unsere Ausgaben</h2><button class="primary" data-pop="expense"><i data-icon="Plus"></i>Ausgabe</button></div>
+        <div id="total"></div><div id="bills"></div>
+      </article>
+      <article class="card"><div class="row title"><h2>Wer zahlt wem?</h2><i data-icon="HandCoins"></i></div><div id="settle"></div><h3 class="divider">Saldo pro Person</h3><div id="balances"></div><p class="hint">Plus bedeutet Guthaben. Geteilt wird unter den markierten Personen, auf den Rappen genau.</p></article>
+    </section>
+    <section data-page="wand" hidden class="layout">
+      <article class="card"><div class="row title"><h2>Unsere Pinnwand</h2><button class="soft" id="sync" aria-label="Pinnwand aktualisieren"><i data-icon="RefreshCw"></i></button></div><div id="notes"></div></article>
+      <article class="card"><h2>Neue Nachricht</h2><form id="note" class="form"><label>Von<select class="person" name="person"></select></label><label>Nachricht<textarea name="text" placeholder="Wer kommt mit aufs Jakobshorn?" maxlength="600" required></textarea></label><button class="primary"><i data-icon="Send"></i>Auf der Pinnwand teilen</button></form></article>
+    </section>
+  </main>
+  <footer><span>Davos 2026 · Biberstein IT</span><button class="plain" data-pop="notfall">Notfall</button><form method="post" action="/davos/logout"><button class="plain"><i data-icon="LogOut"></i>Abmelden</button></form></footer>
+</div>
+<!--install-->
+<dialog id="notfall">
+  <div class="row"><h2>Notfall in Davos</h2><button class="round" data-close aria-label="Schliessen"><i data-icon="X"></i></button></div>
+  <div class="phones"><a href="tel:112">Allgemeiner Notruf <b>112</b></a><a href="tel:144">Sanität <b>144</b></a><a href="tel:1414">Rega <b>1414</b></a><a href="tel:117">Polizei <b>117</b></a><a href="tel:118">Feuerwehr <b>118</b></a><a href="tel:+41844003003">Hausarzt-Notdienst <b>0844 003 003</b></a></div>
+  <p><a href="https://www.davos.ch/informieren/notfallnummern" target="_blank" rel="noreferrer">Notfalldienste Davos</a></p>
+</dialog>
+<dialog id="popup"><div class="row"><h2 id="poptitle"></h2><button class="round" data-close aria-label="Schliessen"><i data-icon="X"></i></button></div><div id="formbox"></div></dialog>
+<div class="toast" hidden role="status" id="toast"></div>
+</body></html>

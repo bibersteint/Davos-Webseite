@@ -1,0 +1,103 @@
+.weather-panel{container-type:inline-size}
+.weather-panel .title button{flex-shrink:0}
+#forecast-wish{color:#643900;background:#fff1c2;box-shadow:inset 0 0 0 1px #edbc42}
+#forecast-wish .ico{width:1.22rem;height:1.22rem}
+#forecast-wish:hover{background:#ffdf75}
+#forecast-wish.active{background:#ffcf43;color:#442c00;box-shadow:inset 0 0 0 2px #bf7b00}
+#forecast-wish:focus-visible{outline-color:var(--sky)}
+#wish-weather{margin-top:19px}
+.wish-header{position:relative;isolation:isolate;background:#133b66;color:white;padding:clamp(18px,3.5cqw,44px);overflow:hidden;border-radius:17px;min-height:max(218px,23.1cqw);display:flex;align-items:center}
+.wish-scene{position:absolute;inset:0 0 auto auto;z-index:-2;height:100%;width:auto;pointer-events:none}
+.wish-header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#082748f5 0%,#072743c9 25%,#10335280 43%,transparent 66%)}
+.wish-copy p{color:#fff;line-height:1.4}
+.wish-copy p:first-child{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:750;color:#ffdb79;letter-spacing:.064em;text-transform:uppercase}
+.wish-copy h3{margin:11px 0;font-size:clamp(2.2rem,4.5cqw,3.22rem);letter-spacing:-.05em;line-height:1.04}
+.wish-copy h3 span{color:#ffda77;display:block;font-size:.72em;letter-spacing:-.03em;margin-top:4px}
+#wish-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}
+#wish-snow:empty{display:none}
+#wish-snow span{position:absolute;top:0;left:0;display:grid;place-items:center;color:white;opacity:0;filter:drop-shadow(0 1px 2px #2768a590)}
+#wish-snow span:empty{background:white;width:7px;height:7px;border-radius:50%}
+.wish-columns{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(15px,2.6cqw,34px);margin:22px 0}
+.wish-days{border-collapse:separate;border-spacing:0;width:100%;text-align:center;line-height:1.3;background:var(--wash);border-radius:16px;overflow:hidden;font-variant-numeric:tabular-nums}
+.wish-days th,.wish-days td{padding:9px 6px;font-weight:650}
+.wish-days tr>:first-child{text-align:left;padding-left:18px;font-weight:550;color:var(--muted)}
+.wish-days thead th{padding-block:13px;background:var(--ice)}
+.wish-days thead tr th:first-child{color:var(--ink);font-weight:700}
+.wish-days thead .ico{width:26px;height:26px;color:#dd8805;display:block;margin:0 auto 5px}
+.wish-days tbody td{width:19%;white-space:nowrap}
+.wish-days tbody th .unit{display:none}
+.wish-days tr>:nth-child(3){color:#714109;background:#fff4cd}
+.wish-days thead tr>:nth-child(3){background:#ffdf83;color:#5e3600}
+.wish-days thead tr>:nth-child(3) .ico{color:#9e5900}
+.wish-days tbody tr>*{border-top:1px solid #7999ad33}
+.wish-days tbody th .ico,.wish-extra dt .ico{color:var(--sky);margin-right:9px;width:18px;height:18px}
+.wish-extra{align-self:center}
+.wish-extra h3{margin-bottom:10px;font-size:1.28rem}
+.wish-extra dl,.wish-extra dd{margin:0}
+.wish-extra dl div{display:flex;justify-content:space-between;align-items:baseline;gap:3px 12px;padding:11px 0;line-height:1.35}
+.wish-extra dl div+div{border-top:1px solid var(--line)}
+.wish-extra dt{color:var(--muted);flex-shrink:0}
+.wish-extra dd{text-align:right;font-weight:650;text-wrap:balance}
+.wish-birthday{display:grid;align-items:center;gap:10px 17px;padding:20px 23px;grid-template-columns:auto 1fr 1.12fr;background:#fff3d5;border-radius:16px;color:#52340b}
+.wish-birthday p{color:#67441b}
+.wish-birthday .avatar{width:65px;height:65px;border:3px solid white;box-shadow:0 0 0 1px #dead54;background:#fff}
+.wish-birthday .wish-date{display:flex;align-items:center;gap:7px;color:#8a4a00;font-size:.92rem;font-weight:720;margin-bottom:5px}
+.wish-birthday>p{border-left:1px solid #ebc779;padding-left:22px}
+.wish-note{display:flex;gap:12px;align-items:flex-start;margin:20px 2px 0;font-size:.93rem}
+.wish-note .ico{margin-top:2px;color:var(--sky)}
+.wish-note strong{color:var(--ink)}
+@container (max-width:940px){
+ .wish-columns{grid-template-columns:minmax(0,1fr)}
+ .wish-extra{margin:6px 2px 0}
+ .wish-extra dl div:last-child{padding-bottom:0}
+ .wish-header:before{background:linear-gradient(90deg,#062645f2,#102a49b5 32%,transparent 62%)}
+ .wish-birthday{grid-template-columns:auto 1fr}
+ .wish-birthday>p{grid-column:1/-1;border:0;padding:0}
+}
+@container (max-width:740px){
+ .wish-header{align-items:flex-end;min-height:310px;padding:22px}
+ .wish-scene{height:272px;right:min(0px,calc(50% - 280px))}
+ .wish-header:before{background:linear-gradient(180deg,transparent 26%,#0a31555c 46%,#0c284ef7 72%,#0c284e 87%)}
+ .wish-copy h3 span{display:inline;font-size:.8em}
+ .wish-copy h3{margin:5px 0;font-size:clamp(1.82rem,6cqw,2.2rem)}
+ .wish-copy{max-width:96%}
+}
+@container (max-width:500px){
+ .weather-panel .seg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:7px}
+ .weather-panel .seg button{padding:8px 5px}
+ .weather-panel .title h2{font-size:1.21rem}
+ #reload span{display:none}
+ #reload{padding:10px}
+ #forecast-wish{grid-column:1/-1}
+ .wish-header{padding:16px;min-height:350px}
+ .wish-scene{height:230px;right:calc(50% - 237px)}
+ .wish-header:before{background:linear-gradient(180deg,transparent 40%,#0b2b505c 53%,#0c284e 67%)}
+ .wish-copy h3 span{display:block;margin-top:3px}
+ .wish-copy p:last-child{font-size:.96rem}
+ .wish-days{font-size:.91rem}
+ .wish-days th,.wish-days td{padding:10px 2px}
+ .wish-days tr>:first-child{padding-left:9px}
+ .wish-days thead span{display:block}
+ .wish-days tbody th .ico{display:none}
+ .wish-days tbody th span{display:block}
+ .wish-extra dl div{flex-wrap:wrap}
+ .wish-extra dd{margin-left:auto}
+ .wish-birthday{padding:16px;column-gap:12px}
+ .wish-birthday .avatar{width:50px;height:50px}
+ .wish-birthday h3{font-size:1.1rem}
+}
+@container (max-width:330px){
+ .wish-days{font-size:.875rem}
+ .wish-days thead time{display:block}
+ .wish-days tbody th .unit{display:inline}
+ .wish-days td span{display:none}
+ .wish-days tr>:not(:first-child){width:19.6%}
+ .weather-panel .title{align-items:center}
+ #back-live{font-size:.875rem;padding-inline:8px}
+ .wish-days tr>:first-child{padding-left:6px}
+ .wish-extra dl div{display:block}
+ .wish-extra dd{margin:4px 0 0 27px;text-align:left}
+ .wish-birthday{grid-template-columns:1fr}
+ .wish-birthday .avatar{display:none}
+ .wish-note .ico{display:none}
+}

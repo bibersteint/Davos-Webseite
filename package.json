@@ -1,0 +1,13 @@
+{
+  "name": "davos-webseite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Davos 2026 – Reiseseite für die Skitage vom 26. bis 28. Dezember",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/generate-worker.mjs",
+    "dev": "node scripts/generate-worker.mjs && node scripts/preview-davos.mjs",
+    "test": "node scripts/generate-worker.mjs && node scripts/check-davos.mjs && node scripts/check-ski-weather.mjs && node scripts/check-archive.mjs"
+  }
+}

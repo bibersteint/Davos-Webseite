@@ -1,0 +1,88 @@
+.weather-panel{container-name:forecast}
+.ski-heading,.ski-day,.ski-night,.ski-icon{display:flex;align-items:center}
+.ski-heading{gap:6px 10px;flex-wrap:wrap;margin-bottom:14px}
+.ski-heading .ico{color:var(--sky);width:1.5rem;height:1.5rem}
+.ski-heading span{color:var(--muted);font-size:.9375rem}
+.ski-grid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ski-card{border-radius:16px;background:var(--wash);border:1px solid var(--line);padding:18px;container-type:inline-size;font-variant-numeric:tabular-nums}
+.ski-day{justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ski-day h3{font-size:1.125rem}
+.ski-grade{display:inline-block;padding:4px 10px;border-radius:16px;font-size:.875rem;line-height:1.3;color:var(--muted);background:var(--paper)}
+.ski-grade.great{background:#126046;color:#fff}
+.ski-grade.good{color:#115538;background:#cceedd}
+.ski-grade.mixed{color:#77470e;background:#ffe6b6}
+.ski-grade.poor{color:#8f2725;background:#ffddda}
+.ski-trend{margin:7px 0 10px;line-height:1.4;min-height:var(--trend-lines,2.8em)}
+.ski-places{background:var(--paper);border-radius:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:13px 0;text-align:center}
+.ski-places>div{display:grid;align-content:start;justify-items:center;gap:2px;padding-inline:3px}
+.ski-places>div+div{border-left:1px solid var(--line)}
+.ski-places small{text-wrap:balance}
+.ski-places span,.ski-places small{font-size:.875rem;color:var(--muted)}
+.ski-places strong{font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.ski-places .ski-icon{margin:5px auto 3px}
+.ski-places .ico{width:2.5rem;height:2.5rem;stroke-width:1.7}
+.ski-icon{color:var(--sky);display:inline-flex;justify-content:center;vertical-align:middle}
+.ski-icon.ski-Sun{color:#dc800b}
+.ski-icon.ski-CloudSun{color:#a56904}
+.ski-icon:is(.ski-CloudFog,.ski-Cloudy){color:var(--muted)}
+.matrix .ski-icon:is(.ski-Sun,.ski-CloudSun){color:#ffd376}
+.ski-card table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.9375rem}
+.ski-card th,.ski-card td{padding:3px 0;text-align:center}
+.ski-card th{font-weight:600;color:var(--muted)}
+.ski-card tr>:first-child{text-align:left}
+.ski-hours{margin:12px 0 7px}
+.ski-hours th{font-size:.875rem}
+.ski-hours tr>:first-child{width:17%}
+.ski-hours td{vertical-align:middle}
+.ski-hours td b{vertical-align:middle;margin-left:4px}
+.ski-hours .ico{width:1.18rem;height:1.18rem}
+.ski-stats tr>:first-child{width:41%;font-weight:400}
+.ski-stats td{font-weight:650}
+.ski-stats .ski-section th{color:var(--sky);font-weight:680;font-size:.875rem;border-top:1px solid var(--line);padding:10px 0 4px}
+.ski-stats tr:has(+.ski-section)>*{padding-bottom:10px}
+.ski-night{margin-top:10px;border-top:1px solid var(--line);padding-top:12px;gap:9px;line-height:1.35}
+.ski-night .ico{color:var(--sky)}
+.ski-night span{font-size:.9375rem;font-weight:650}
+.ski-night small{display:block;font-size:.8125rem;color:var(--muted);font-weight:400;margin-top:2px}
+.ski-night b{margin-left:auto;white-space:nowrap}
+.ski-method{margin-top:12px;max-width:78ch}
+.ski-method summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--sky)}
+.ski-method p,.ski-method ul{margin:6px 0 12px;line-height:1.55}
+.ski-method ul{padding-left:1.4em}
+.ski-method li+li{margin-top:.35rem}
+#live-weather .sources{margin-top:8px}
+@container forecast (max-width:62rem){
+ .ski-grid{gap:9px}
+ .ski-card{padding:12px}
+}
+@container forecast (max-width:54rem){
+ .ski-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .ski-card{padding:16px;--trend-lines:auto}
+}
+@container forecast (min-width:34rem) and (max-width:54rem){
+ .ski-card{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;align-items:start}
+ .ski-day,.ski-trend{grid-column:1/-1}
+ .ski-places,.ski-hours{grid-column:1}
+ .ski-stats{grid-column:2;grid-row:3/5}
+ .ski-night{grid-column:1/-1}
+ .ski-hours td b{display:block;margin:1px 0 0}
+ .ski-places small{max-width:13ch}
+ .ski-stats th{hyphens:auto}
+}
+@container (max-width:19.5rem){
+ .ski-day h3{font-size:1rem}
+ .ski-card table{font-size:.875rem}
+ .ski-hours td b{display:block;margin:1px 0 0}
+ .ski-places strong{font-size:.9375rem}
+ .ski-places small{max-width:13ch}
+ .ski-places>div>span:first-child{font-size:.8125rem}
+ .ski-night .ico{display:none}
+}
+@container (max-width:17rem){
+ .ski-card{padding:11px}
+ .ski-stats tr>:first-child{width:40%}
+ .ski-stats td{overflow-wrap:anywhere}
+ .ski-stats th{hyphens:auto}
+ .ski-day{align-items:flex-start;flex-direction:column}
+}
+#weather-warning{margin-top:1rem}
