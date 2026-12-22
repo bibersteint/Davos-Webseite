@@ -83,3 +83,9 @@ Im Fanzelt beim Eisstadion gibt es laut Reiseseite eine Grossleinwand. Für Änd
 Stand vom 22. Dezember 2026, basierend auf Website-Version 14. Dieses private Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
 
 Persönliche Telefonnummern, Nachnamen der Mitreisenden, Passwörter, Sitzungsschlüssel, Porträts und der Film bleiben ausserhalb von GitHub. Das gilt auch für die Gruppeneinträge aus Pinnwand, Fotoalbum, Kosten, Terminen, Treffpunkt und persönlichen Packlisten. Diese Informationen bleiben in der geschützten App.
+
+## Betriebshandbuch
+
+[Betriebshandbuch_biberstein-it.com.pdf](docs/Betriebshandbuch_biberstein-it.com.pdf) · Website-Version 14 · Stand 22. Dezember 2026
+
+Das Handbuch beschreibt die Verwaltung von biberstein-it.com, die Sicherung der Davos-Gruppendaten und die Rehkitzrettung. Es enthält persönliche Angaben und ist für den internen Gebrauch bestimmt.
