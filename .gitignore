@@ -1,0 +1,24 @@
+# Lokal generierte Dateien
+node_modules/
+dist/
+worker/index.js
+.wrangler/
+.local-preview/
+.DS_Store
+*.log
+
+# Zugangsdaten und private Inhalte
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.key
+*.pem
+*.sqlite*
+*.db
+*.zip
+*.xlsx
+*.mp4
+davos/vault.json
+private/
+backups/
