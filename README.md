@@ -4,7 +4,7 @@
 
 [Zur geschützten Reiseseite](https://biberstein-it.com/davos/) · [Karte mit sieben Zielen](reise/orte.geojson) · [Reisedaten als JSON](reise/reise.json) · [Lokale Vorschau und Technik](ENTWICKLUNG.md)
 
-**Android** · [Davos2026.apk bei GitHub Actions](https://github.com/bibersteint/Davos-Webseite/actions/workflows/build-apk.yml) · [Installation und Updates](android/README.md)
+**Android** · [Android App Bundle bei GitHub Actions](https://github.com/bibersteint/Davos-Webseite/actions/workflows/build-aab.yml) · [Google Play und Signatur](android/README.md)
 
 ![Rote Gondel über den Davoser Alpen](davos/panorama.webp)
 

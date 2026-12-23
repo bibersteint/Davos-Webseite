@@ -1,0 +1,49 @@
+name: Davos 2026 · Google Play AAB
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: davos-aab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bundle:
+    name: Android App Bundle bauen und prüfen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Projekt laden
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Android SDK, Java 17 und Gradle prüfen
+        working-directory: android
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          test -f "$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt2"
+          echo '81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
+      - name: Android-Routen testen und Release-Bundle bauen
+        working-directory: android
+        run: bash gradlew --no-daemon --console=plain :app:testReleaseUnitTest :app:bundleRelease
+      - name: Google bundletool laden und verifizieren
+        working-directory: android
+        run: bash ci/bundletool.sh
+      - name: Paket, Zielversion und Berechtigungen prüfen
+        working-directory: android
+        run: bash ci/check-bundle.sh
+      - name: Für den privaten Signaturschritt bereitstellen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Davos2026-AAB
+          path: |
+            android/out/Davos2026-unsigned.aab
+            android/out/SHA256SUMS.txt
+            android/out/manifest.xml
+          if-no-files-found: error
