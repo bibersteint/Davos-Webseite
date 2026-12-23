@@ -313,6 +313,7 @@ async function sync(){
 }
 $('#sync').onclick=()=>sync();setInterval(()=>{if(!document.hidden&&!sending&&!popup.open)sync()},60000);
 /* group map */
+/* help guide */
 render();sync();
 
 function modal(title,html,wide=false){

@@ -9,6 +9,7 @@
   <a href="#reise" class="logo"><img src="/davos/icon.svg" width="42" height="42" alt="">Davos <span>2026</span></a>
   <div class="tools">
     <button class="matrix-toggle" type="button" id="matrix" aria-pressed="false"><i data-icon="CodeXml"></i> <span>Spezieller Hintergrund für Christian</span><b aria-hidden="true"></b></button>
+    <button type="button" id="guide-button" aria-label="Hilfe und Demo-Video" title="Hilfe und Demo-Video"><i data-icon="CircleHelp"></i></button>
     <button type="button" class="plain" id="dvBell" aria-label="Nachrichten und Push" title="Nachrichten und Push"><i data-icon="Bell"></i><span id="dvUnread" hidden></span></button>
     <button class="plain" id="install" aria-label="App installieren"><i data-icon="Smartphone"></i><span>App installieren</span></button>
     <button class="sos" data-pop="notfall"><i data-icon="HeartPulse"></i> Notfall</button>
@@ -36,6 +37,10 @@
   <noscript><p>Bitte aktiviere JavaScript, um die Reise zu öffnen.</p></noscript>
   <div id="status" hidden role="status"></div>
   <div id="geo-banner" hidden><button id="geo-jump" class="plain"><i data-icon="Navigation"></i><span></span></button><button id="geo-stop" type="button">Teilen beenden</button></div>
+  <aside id="guide-intro" hidden aria-label="Willkommen">
+    <button class="plain" id="guide-tour"><i data-icon="CirclePlay"></i><span><strong>Willkommen in der Davos-App!</strong><small>60 Sekunden für die erste Tour · Hilfe jederzeit über das Fragezeichen</small></span></button>
+    <button class="plain" type="button" id="guide-hide" aria-label="Einführung ausblenden"><i data-icon="X"></i></button>
+  </aside>
   <main id="main">
     <section data-page="reise" class="layout">
       <div class="stack">
@@ -179,6 +184,7 @@
   </main>
   <footer><span>Davos 2026 · Biberstein IT</span><a class="dv-admin-link" href="/privat/davos/">Davos verwalten</a><button class="plain" data-pop="notfall">Notfall</button><form method="post" action="/davos/logout"><button class="plain"><i data-icon="LogOut"></i>Abmelden</button></form></footer>
 </div>
+<!--guide-dialog-->
 <dialog id="dvBox" aria-labelledby="dvTitle"><div class="row"><h2 id="dvTitle">Nachrichten</h2><button type="button" class="round" data-close aria-label="Schliessen"><i data-icon="X"></i></button></div><div id="dvBody"></div><p hidden role="alert" class="error" id="dvError"></p></dialog>
 <!--install-->
 <dialog id="notfall">

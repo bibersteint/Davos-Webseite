@@ -94,14 +94,20 @@ Im Fanzelt beim Eisstadion gibt es laut Reiseseite eine Grossleinwand. Für Änd
 
 Auf der [Pinnwand](https://biberstein-it.com/davos/#wand) stehen sechs bearbeitbare Schnellnachrichten bereit. «Nur auf der Pinnwand teilen» veröffentlicht den Text still. «An alle als Push senden» benachrichtigt alle anderen Geräte mit aktivem Empfang, auch dein Handy, wenn du vom PC aus mit demselben Namen schreibst. Mit «Auch an dieses Gerät senden» erhältst du die Nachricht zusätzlich auf dem Gerät, von dem du sendest. Öffnest du eine Nachricht, kann die Gruppe deinen Lesestatus sehen. Der kleine Link «Davos verwalten» in der Fusszeile führt zum geschützten Adminbereich.
 
+## Hilfe und Demo
+
+Tippe auf das Fragezeichen links neben der Glocke oder öffne die [Hilfe der Davos-App](https://biberstein-it.com/davos/#hilfe). Neun bebilderte Anleitungen führen dich zu Installation, Push, Pinnwand, Standortfreigabe, Gruppenkarte, Fotoalbum, Kosten, Packliste und Wunschwetter. Der Link unter jeder Anleitung öffnet den zugehörigen Bereich. Du entscheidest, ob du etwas teilst.
+
+Die persönliche 60-Sekunden-Demo hat deutsche Untertitel und einen gesprochenen Kommentar. In der App springst du über «Im Video» direkt zum jeweiligen Kapitel. Die Packliste ist als Bildanleitung verfügbar. Die MP4 bleibt bei der Gruppe und ist wie der Film «Zimmer 11» vom Export ausgenommen.
+
 ## Was ist in diesem Export enthalten?
 
-Stand vom 23. Dezember 2026, basierend auf Website-Version 16. Dieses private Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
+Stand vom 23. Dezember 2026, basierend auf Website-Version 17. Dieses private Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
 
 Persönliche Telefonnummern, Nachnamen der Mitreisenden, Passwörter, Sitzungsschlüssel, Porträts und der Film bleiben ausserhalb von GitHub. Das gilt auch für die Gruppeneinträge aus Pinnwand, Fotoalbum, Kosten, Terminen, Treffpunkt und persönlichen Packlisten. Auch die Standortfreigaben, die Push-Abonnements, die Lesebestätigungen und der private Versandschlüssel bleiben ausserhalb des Exports.
 
 ## Betriebshandbuch
 
-[Betriebshandbuch_biberstein-it.com.pdf](docs/Betriebshandbuch_biberstein-it.com.pdf) · Website-Version 16 · Stand 23. Dezember 2026
+[Betriebshandbuch_biberstein-it.com.pdf](docs/Betriebshandbuch_biberstein-it.com.pdf) · Website-Version 17 · Stand 23. Dezember 2026
 
 Das Handbuch beschreibt die Verwaltung von biberstein-it.com, die Sicherung der Davos-Gruppendaten und die Rehkitzrettung. Es enthält persönliche Angaben und ist für den internen Gebrauch bestimmt.

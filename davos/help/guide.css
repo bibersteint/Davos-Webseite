@@ -1,0 +1,65 @@
+#guide-button,.guide-mini{width:44px;min-width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;color:var(--sky);background:var(--ice)}
+#guide-button .ico{width:23px;height:23px}
+.guide-mini{width:36px;height:36px;min-height:36px;min-width:36px;background:none;vertical-align:middle}
+.guide-mini .ico{width:19px;height:19px}
+.card .title h2+.guide-mini,.town-panel .title h2+.guide-mini{margin-right:auto;margin-left:-7px}
+#geo-status{display:inline-block}
+#geo-status+.guide-mini{margin-left:4px}
+body:has([data-page=reise][hidden]) #guide-intro{display:none}
+#guide-intro{display:flex;align-items:center;gap:10px;background:var(--ice);border-radius:17px;border:1px solid var(--line);padding:7px 10px;margin-bottom:16px}
+#guide-tour{flex:1;text-align:left;justify-content:flex-start;gap:13px;font-weight:500;line-height:1.4}
+#guide-tour .ico{height:32px;width:32px;color:var(--sky);flex-shrink:0}
+#guide-tour strong,#guide-tour small{display:block}
+#guide-tour small{font-size:.93rem;margin-top:2px;color:var(--muted)}
+#guide{padding:0;max-width:min(626px,calc(100vw - 20px));max-height:92svh;scrollbar-gutter:stable}
+.guide-heading{position:sticky;top:0;z-index:2;background:var(--paper);padding:14px clamp(16px,4vw,26px);border-bottom:1px solid var(--line)}
+.guide-content{padding:16px clamp(15px,4vw,26px) 24px}
+#guide-watch{width:100%;min-height:168px;text-align:left;justify-content:flex-start;align-items:flex-end;gap:16px;padding:22px;color:#fff;border-radius:17px;background:linear-gradient(0deg,#061c39f7,#061d3955 73%,#061d3917),url('/davos/panorama.webp') 63% 48%/cover}
+#guide-watch strong,#guide-watch small{display:block}
+#guide-watch strong{font-size:clamp(1.18rem,4vw,1.5rem);line-height:1.18;letter-spacing:-.03em}
+#guide-watch small{margin-top:5px;font-size:.95rem;font-weight:480}
+.guide-flash{align-self:flex-end;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#102e54;flex-shrink:0}
+.guide-flash .ico{width:23px;height:23px;fill:currentColor}
+#guide-movie{width:100%;display:block;aspect-ratio:2/3;max-height:65svh;object-fit:contain;border-radius:14px;background:#0b213e}
+#guide-less{display:flex;margin:6px auto 0;color:var(--sky)}
+.guide-sub{margin:22px 0 10px}
+#guide-topics details{border-bottom:1px solid var(--line)}
+#guide-topics summary{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:54px;list-style:none;font-weight:640;padding:11px 0;line-height:1.35}
+#guide-topics summary::-webkit-details-marker{display:none}
+#guide-topics summary .ico{color:var(--sky);width:21px;flex:none}
+#guide-topics summary .ico:last-child{margin-left:auto;width:17px}
+#guide-topics details[open] summary .ico:last-child{transform:rotate(180deg)}
+#guide-topics details[open] summary{color:var(--sky)}
+.guide-body{padding:0 0 17px}
+.guide-body img{display:block;margin:4px auto 12px;max-width:min(100%,340px);height:auto;border:1px solid var(--line);border-radius:12px}
+.guide-body ol{padding:0 3px 0 24px;margin:0;line-height:1.52}
+.guide-body li{margin-bottom:10px}
+.guide-body li::marker{font-weight:bold;color:var(--sky)}
+.guide-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.guide-actions button{font-size:.95rem;color:var(--sky)}
+#guide-done{margin-top:20px}
+[data-page] article{scroll-margin-top:98px}
+@media(max-width:1120px){.tools #install span{display:none}.mast .tools{gap:6px}}
+@media(max-width:700px){
+ .mast>.row{grid-template-columns:minmax(0,1fr) repeat(5,auto);column-gap:3px}
+ .tools #guide-button{grid-row:1;grid-column:2;min-width:40px;width:40px;height:40px;min-height:40px}
+ .tools #dvBell{grid-column:3;width:40px;padding:0}
+ .tools #install{grid-column:4}.tools .sos{grid-column:5}.tools form{grid-column:6}
+ .mast .logo span{display:none}.mast .logo{font-size:1.05rem}
+ .guide-actions button{flex:1 1 auto}
+}
+@media(max-width:490px){
+ #guide-watch{min-height:141px;padding:16px;gap:12px}
+ .guide-flash{width:42px;height:42px}
+ .guide-content{padding-top:12px}
+ #guide-intro{gap:0;padding:5px}
+ #guide-tour{gap:8px}
+ #guide-tour small{font-size:.88rem}
+ .mast .logo img{width:29px;height:29px}
+ .tools .sos{padding-inline:6px}
+ .card .title{flex-wrap:wrap}
+}
+@media(max-width:374px){
+ .mast .logo{font-size:0;gap:0}
+ .tools form button,.tools #install{width:34px;min-width:34px}
+}

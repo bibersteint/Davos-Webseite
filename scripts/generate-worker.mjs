@@ -58,6 +58,36 @@ for(const name of ['base.css','base.js','manifest.webmanifest','sw.js','panorama
  }
  dv.public[name]={type:types[path.extname(name)]||contentTypeFor(name),b64:buf.toString('base64')};
 }
+const guideDialog=await load('help/dialog.html'), guideCode=await load('help/guide.js');
+dv.home=dv.home.replace('<!--guide-dialog-->',()=>guideDialog);
+dv.app=dv.app.replace('/* help guide */',()=>guideCode);
+dv.css+='\n'+await load('help/guide.css');
+// Keep guide media out of the public PWA's asset list. The authenticated
+// handler reads 192 KiB blocks so a seek never needs to decode the full movie.
+dv.guideFiles={};
+for(const file of ['demo.mp4',...['install','bell','wall','share','friends','photos','money','pack','wish'].map(name=>name+'.webp')]){
+ let buf;
+ try{
+  buf=await readFile(path.join(root,'davos','help',...(file.endsWith('.mp4')?[]:['images']),file));
+ }catch(error){
+  if(file==='demo.mp4'&&error.code==='ENOENT')continue;
+  throw error;
+ }
+ const chunks=[],step=192*1024;
+ for(let i=0;i<buf.length;i+=step)chunks.push(buf.subarray(i,i+step).toString('base64'));
+ dv.guideFiles[file]={chunks,size:buf.length};
+}
+
+// The personalised movie stays with the group. Keep the illustrated help
+// functional when building just the private repository without the local MP4.
+if(!dv.guideFiles['demo.mp4']){
+ dv.home=dv.home
+   .replace('Hilfe und Demo-Video','Hilfe zur Davos-App')
+   .replace('Hilfe und Demo-Video','Hilfe zur Davos-App')
+   .replace('60 Sekunden für die erste Tour','Neun kurze Anleitungen')
+   .replace('<button type="button" id="guide-watch"', '<p class="hint">Die persönliche Demo findest du nach der Anmeldung in der <a href="https://biberstein-it.com/davos/#hilfe" rel="noreferrer">Davos-App der Gruppe</a>.</p><button type="button" id="guide-watch"');
+ dv.css+='\n#guide-watch, #guide-topics [data-at]{display:none!important}';
+}
 const adminIcons=await load('icons.json');
 dv.admin={page:await load('admin/index.html'),css:await load('admin/admin.css'),
   'admin.js':(await load('admin/admin.js')).replace('__ICONS__',()=>adminIcons),

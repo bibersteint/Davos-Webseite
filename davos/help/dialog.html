@@ -1,0 +1,20 @@
+<dialog id="guide" aria-labelledby="guide-title">
+  <header class="row guide-heading">
+    <h2 id="guide-title">Hilfe zur Davos-App</h2>
+    <button class="round" data-close aria-label="Hilfe schliessen" autofocus><i data-icon="X"></i></button>
+  </header>
+  <div class="guide-content">
+    <button type="button" id="guide-watch" aria-label="Demo mit Ton und Untertiteln abspielen, 60 Sekunden">
+      <span class="guide-flash"><i data-icon="Play"></i></span>
+      <span><strong>Davos in 60 Sekunden</strong><small>Demo mit Ton und Untertiteln</small></span>
+    </button>
+    <div id="guide-player" hidden>
+      <video id="guide-movie" controls playsinline preload="none" aria-label="Die Davos-App in einer Minute, mit deutschen Untertiteln"></video>
+      <p class="error" role="alert" id="guide-error" hidden>Die Demo konnte nicht geladen werden. Die Anleitungen unten funktionieren weiterhin.</p>
+      <button class="plain" type="button" id="guide-less"><i data-icon="ChevronDown"></i>Zurück zu den Anleitungen</button>
+    </div>
+    <h3 class="guide-sub">Was möchtest du wissen?</h3>
+    <div id="guide-topics"></div>
+    <button type="button" class="primary fill" id="guide-done" data-close><i data-icon="MountainSnow"></i>Alles klar, ab auf die Piste!</button>
+  </div>
+</dialog>

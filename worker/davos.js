@@ -55,9 +55,10 @@ function dvBytes(encoded){
   for(let i=0;i<data.length;i++)bytes[i]=data.charCodeAt(i);
   return bytes;
 }
-async function dvMedia(req,env,name,download){
-  if(!Object.hasOwn(DV.vault,name))return dvResponse('Nicht gefunden',undefined,404);
-  const file=DV.vault[name],video=name==='film.mp4',type=video?'video/mp4':'image/webp';
+async function dvMedia(req,env,name,download,guide=false){
+  const vault=guide?DV.guideFiles:DV.vault;
+  if(!Object.hasOwn(vault,name))return dvResponse('Nicht gefunden',undefined,404);
+  const file=vault[name],video=name===(guide?'demo.mp4':'film.mp4'),type=video?'video/mp4':'image/webp';
   let a=0,b=file.size-1;
   const range=req.method==='GET'?req.headers.get('Range'):null;
   if(range){
@@ -69,16 +70,16 @@ async function dvMedia(req,env,name,download){
   }
   const h={'Accept-Ranges':'bytes','Content-Length':String(b-a+1)};
   if(range)h['Content-Range']='bytes '+a+'-'+b+'/'+file.size;
-  if(download&&video)h['Content-Disposition']='attachment; filename="Zimmer_11_Davos_Gesamtfilm.mp4"';
+  if(!guide&&download&&video)h['Content-Disposition']='attachment; filename="Zimmer_11_Davos_Gesamtfilm.mp4"';
   if(req.method==='HEAD')return dvResponse(null,type,200,h);
-  const key=await crypto.subtle.importKey('raw',dvBytes(env.DAVOS_MEDIA_KEY),'AES-GCM',false,['decrypt']);
+  const key=guide?null:await crypto.subtle.importKey('raw',dvBytes(env.DAVOS_MEDIA_KEY),'AES-GCM',false,['decrypt']);
   const chunkSize=192*1024;
   let index=Math.floor(a/chunkSize);
   const body=new ReadableStream({
     async pull(controller){
       const i=index++,offset=i*chunkSize;
       const block=dvBytes(file.chunks[i]);
-      const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:block.subarray(0,12),additionalData:encoder.encode(name+'/'+i)},key,block.subarray(12));
+      const decoded=guide?block:await crypto.subtle.decrypt({name:'AES-GCM',iv:block.subarray(0,12),additionalData:encoder.encode(name+'/'+i)},key,block.subarray(12));
       controller.enqueue(new Uint8Array(decoded).subarray(Math.max(a-offset,0),b-offset+1));
       if(offset+chunkSize>b) controller.close();
     }
@@ -192,6 +193,7 @@ async function davos(req,env,url){
   if(read&&route==='app.js')return dvResponse(req.method==='HEAD'?null:DV.app,'text/javascript; charset=utf-8');
   if(read&&route==='app.css')return dvResponse(req.method==='HEAD'?null:DV.css,'text/css; charset=utf-8');
   if(read&&route==='media/hotel.jpg')return dvResponse(req.method==='HEAD'?null:dvBytes(DV.hotelPhoto),'image/jpeg');
+  if(read&&route.startsWith('hilfe/'))return dvMedia(req,env,route.slice(6),false,true);
   if(route.startsWith('media/')&&read)return dvMedia(req,env,route.slice(6),url.searchParams.has('download'));
   if(route.startsWith('api/'))return dvApi(req,env,route.slice(4),url);
   return dvResponse('Nicht gefunden',undefined,404);

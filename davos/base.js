@@ -19,6 +19,12 @@
 })();
 // Keep only the target ID in this tab if a tap first leads to the login form.
 (()=>{
+ if(!document.getElementById('guide')){
+  try{
+   if(location.hash==='#hilfe')sessionStorage.setItem('dv26:guide-pending','1');
+   else if(location.hash)sessionStorage.removeItem('dv26:guide-pending');
+  }catch{}
+ }
  const id=new URL(location.href).searchParams.get('nachricht');
  if(id&&/^[0-9a-f-]{36}$/.test(id)){
   try{sessionStorage.setItem('dv26:pending',id)}catch{}

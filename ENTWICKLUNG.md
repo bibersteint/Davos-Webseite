@@ -30,6 +30,7 @@ Mit **Strg+C** beendest du die Vorschau. Dabei gehen die lokalen Einträge und h
 | [davos/ski-weather.js](davos/ski-weather.js) | Prognose für Berg und Tal und Berechnung der Skiwetterbewertung |
 | [davos/wish](davos/wish/) | Fiktive Wetteransicht mit Sonnenaufgang |
 | [davos/map](davos/map/) | Karte mit Leaflet, swisstopo und Ortsauswahl |
+| [davos/help](davos/help/) | Hilfedialog, Verweise auf App-Bereiche, Kapitel und neun Beispielbilder |
 | [davos/admin](davos/admin/) | Verwaltung, ZIP- und Excel-Export, Offline-Album |
 | [worker](worker/) | Anmeldungen, Sitzungen, Gruppen- und Verwaltungsfunktionen |
 | [drizzle](drizzle/) | Vier SQL-Dateien mit der Tabellenstruktur für eine leere Datenbank |
@@ -74,9 +75,17 @@ Die Web-Push-Bibliothek in [worker/lib](worker/lib/) enthält `@block65/webcrypt
 - Ein ausdrücklich gesetzter Gruppentreffpunkt gehört zu `dv_entries` und bleibt bis zur Änderung oder Löschung bestehen. swisstopo liefert die Kartenbilder für den sichtbaren Ausschnitt. Freigaben über Google Maps werden separat verwaltet.
 - [scripts/check-map.mjs](scripts/check-map.mjs) prüft mit fiktiven Daten die Geräteauswahl für Push, die Freigabefristen, Zugriffsrechte, das Entfernen von Punkten und die Abmeldung.
 
+## Hilfe in Version 17
+
+Die Reiseanmeldung schützt die Hilfebilder und das Video. Der Worker stellt die Dateien unter `/davos/hilfe/` bereit. Die Dateien werden bei Bedarf geladen. Die App merkt sich die ausgeblendete Einführung pro Browser über `dv26:guide-v17`. Der Link `/davos/#hilfe` funktioniert auch nach der Anmeldung. Ein Sprung aus der Hilfe vergibt keine Berechtigungen und sendet keine Nachricht.
+
+Das Repository enthält neun WebP-Bilder mit Beispieldaten. Ohne die private MP4 zeigt die lokale Vorschau einen Link zur geschützten Demo der Gruppe. Um alle Kapitel lokal zu prüfen, lege eine Kopie von `Davos-App_Demo.mp4` als `davos/help/demo.mp4` ab und führe `npm test` aus. Die Datei bleibt über `.gitignore` ausgeschlossen. Der Test prüft dann zusätzlich HTTP-Bereichsanfragen, Spulen und den vollständigen Datenstrom.
+
+Die einmalige persönliche Abschlussmeldung gehört ausschliesslich zur Veröffentlichung der Originalseite. Beim Bauen oder Testen dieses Exports werden keine Geräte darüber benachrichtigt.
+
 ## Herkunft
 
-Erster Export am 22. Dezember 2026 aus [Davos 2026](https://biberstein-it.com/davos/) mit Website-Version 14. Am 23. Dezember folgte Version 15 einschliesslich Gruppen-Push. Version 16 vom selben Tag ergänzt die Gruppenkarte und den Push-Versand zwischen Geräten mit gleichem Namen. Die gemeinsame Anmeldung und die Build-Skripte wurden auf Davos beschränkt. Alle übrigen Bereiche der Website, die produktive Konfiguration und die ursprüngliche Git-Historie sind getrennt geblieben. Es gibt keine automatische Veröffentlichung aus diesem Repository.
+Erster Export am 22. Dezember 2026 aus [Davos 2026](https://biberstein-it.com/davos/) mit Website-Version 14. Am 23. Dezember folgte Version 15 einschliesslich Gruppen-Push. Version 16 vom selben Tag ergänzt die Gruppenkarte und den Push-Versand zwischen Geräten mit gleichem Namen. Version 17 ergänzt die bebilderten Hilfethemen und den Videoplayer. Die gemeinsame Anmeldung und die Build-Skripte wurden auf Davos beschränkt. Alle übrigen Bereiche der Website, die produktive Konfiguration und die ursprüngliche Git-Historie sind getrennt geblieben. Es gibt keine automatische Veröffentlichung aus diesem Repository.
 
 - Hotelbild © Davos Klosters Mountains
 - [Leaflet-Lizenz](davos/map/leaflet/LICENSE) und [Lucide-Lizenz](davos/LICENSE-lucide)
