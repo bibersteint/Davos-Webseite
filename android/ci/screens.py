@@ -18,8 +18,12 @@ def shell(*args):
 def view(value):
     last = []
     for _ in range(6):
-        shell("uiautomator","dump","/sdcard/davos.xml")
-        xml = ET.fromstring(adb("exec-out", "cat", "/sdcard/davos.xml"))
+        try:
+            shell("uiautomator","dump","/sdcard/davos.xml")
+            xml = ET.fromstring(adb("exec-out", "cat", "/sdcard/davos.xml"))
+        except (subprocess.CalledProcessError,ET.ParseError):
+            time.sleep(1)
+            continue
         last = [n.get("text") for n in xml.iter("node") if n.get("package") == app]
         for n in xml.iter("node"):
             if n.get("package") == app and value in [n.get("text"), n.get("content-desc"), n.get("resource-id")]:
