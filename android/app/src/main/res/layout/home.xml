@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/snow">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/ink">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                android:src="@drawable/panorama"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="174dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:background="@drawable/shadow"
+                android:padding="24dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:includeFontPadding="false"
+                    android:text="@string/davos"
+                    android:textSize="40sp"
+                    android:textColor="@color/paper"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.16"
+                    android:textSize="21sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/year"
+                    android:textColor="@color/sun"/>
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="13dp"
+            android:paddingTop="13dp"
+            android:paddingBottom="18dp">
+            <Button
+                android:id="@+id/overview"
+                style="@style/DavosTile"
+                android:layout_weight="0"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:minHeight="64dp"
+                android:paddingHorizontal="18dp"
+                android:textSize="17sp"
+                android:drawableEnd="@drawable/ic_chevron"
+                android:drawableStart="@drawable/ic_mountain"
+                android:text="@string/overview"
+                android:textColor="@color/paper"
+                android:background="@drawable/primary"/>
+            <LinearLayout style="@style/DavosRow">
+                <Button android:id="@+id/weather" style="@style/DavosTile"
+                    android:drawableTop="@drawable/ic_weather" android:text="@string/weather"/>
+                <Button android:id="@+id/map" style="@style/DavosTile"
+                    android:drawableTop="@drawable/ic_map" android:text="@string/map"/>
+            </LinearLayout>
+            <LinearLayout style="@style/DavosRow">
+                <Button android:id="@+id/board" style="@style/DavosTile"
+                    android:drawableTop="@drawable/ic_board" android:text="@string/board"/>
+                <Button android:id="@+id/media" style="@style/DavosTile"
+                    android:drawableTop="@drawable/ic_media" android:text="@string/media"/>
+            </LinearLayout>
+            <LinearLayout style="@style/DavosRow">
+                <Button android:id="@+id/costs" style="@style/DavosTile"
+                    android:drawableTop="@drawable/ic_costs" android:text="@string/costs"/>
+                <Button android:id="@+id/help" style="@style/DavosTile"
+                    android:drawableTop="@drawable/ic_help" android:text="@string/help"/>
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="18dp"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/hint"
+                android:textSize="14sp"
+                android:textColor="@color/quiet"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="14dp"
+                android:text="@string/domain"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/blue"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Only these public assets are shared with the web project. Never package
+// the web root, the private media, the server, or the operating manual.
+def web = rootProject.file('../davos')
+def artwork = layout.buildDirectory.dir('generated/davosRes')
+def prepareArtwork = tasks.register('prepareDavosArtwork', Sync) {
+    from(web) {
+        include 'icon-512.png', 'panorama.webp'
+        rename 'icon-512.png', 'gondel.png'
+        into 'drawable-nodpi'
+    }
+    from(web) {
+        include 'LICENSE-lucide'
+        rename 'LICENSE-lucide', 'lucide_license.txt'
+        into 'raw'
+    }
+    into artwork
+}
+
+android {
+    namespace 'com.bibersteinit.davos2026'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.bibersteinit.davos2026'
+        minSdk 26
+        targetSdk 36
+        versionCode = 10000 + (System.getenv('GITHUB_RUN_NUMBER') ?: '0').toInteger()
+        versionName = '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.res.srcDir(artwork)
+    buildTypes {
+        debug { applicationIdSuffix '.dev' }
+        release { debuggable false }
+    }
+}
+
+tasks.named('preBuild').configure { dependsOn(prepareArtwork) }
+tasks.withType(Test).configureEach {
+    systemProperty 'davos.web', web.absolutePath
+    inputs.files(new File(web, 'home.html'), new File(web, 'help/guide.js'),
+                 new File(web, 'manifest.webmanifest'))
+    testLogging { events 'passed', 'skipped', 'failed' }
+}
+dependencies {
+    implementation 'androidx.browser:browser:1.9.0'
+    testImplementation 'junit:junit:4.13.2'
+}

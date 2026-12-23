@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#102E54</color>
+    <color name="blue">#175A85</color>
+    <color name="snow">#F1F5FA</color>
+    <color name="sun">#FFD492</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="quiet">#475F79</color>
+    <style name="Theme.Davos" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/snow</item>
+        <item name="android:colorAccent">@color/blue</item>
+        <item name="android:statusBarColor">@color/snow</item>
+        <item name="android:navigationBarColor">@color/snow</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="DavosTile" parent="@android:style/Widget.Material.Light.Button.Borderless">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_margin">5dp</item>
+        <item name="android:minHeight">100dp</item>
+        <item name="android:paddingHorizontal">8dp</item>
+        <item name="android:paddingVertical">16dp</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/card</item>
+    </style>
+    <style name="DavosRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+</resources>

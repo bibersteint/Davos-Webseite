@@ -1,0 +1,42 @@
+package com.bibersteinit.davos2026;
+
+import static org.junit.Assert.*;
+import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashSet;
+import org.junit.Test;
+
+public class RoutesTest {
+    @Test public void onlyDavosOverHttps() {
+        HashSet<String> urls = new HashSet<>();
+        for (Routes route : Routes.values()) {
+            URI url = URI.create(route.url());
+            assertEquals("https://biberstein-it.com/davos/", url.resolve("/davos/").toString());
+            assertEquals("/davos/", url.getRawPath());
+            assertNull(url.getQuery());
+            assertTrue(urls.add(route.url()));
+            assertSame(route, Routes.forAction(route.action()));
+        }
+        assertEquals(7, urls.size());
+    }
+    @Test public void otherIntentsDoNotNavigate() {
+        assertNull(Routes.forAction(null));
+        assertNull(Routes.forAction("android.intent.action.MAIN"));
+        assertNull(Routes.forAction("android.intent.action.VIEW"));
+        assertNull(Routes.forAction(Routes.PREFIX + "https://example.org"));
+        assertNull(Routes.forAction(Routes.MAP.action() + "/other"));
+    }
+    @Test public void destinationsExistInTheExport() throws Exception {
+        Path web = Path.of(System.getProperty("davos.web"));
+        String page = Files.readString(web.resolve("home.html"));
+        String guide = Files.readString(web.resolve("help/guide.js"));
+        String manifest = Files.readString(web.resolve("manifest.webmanifest"));
+        assertTrue(manifest.matches("(?s).*\"start_url\"\\s*:\\s*\"/davos/\".*"));
+        for (Routes route : Routes.values()) {
+            if (route == Routes.HOME) continue;
+            if (route == Routes.HELP) assertTrue(guide.contains("#" + route.fragment));
+            else assertTrue(route.name(), page.contains("data-page=\"" + route.fragment + "\""));
+        }
+    }
+}

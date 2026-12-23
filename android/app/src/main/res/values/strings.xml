@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Davos 2026</string>
+    <string name="davos">Davos</string>
+    <string name="year">2026</string>
+    <string name="overview">Reiseübersicht öffnen</string>
+    <string name="weather">Wetter &amp; Ski</string>
+    <string name="map">Gruppenkarte</string>
+    <string name="board">Pinnwand</string>
+    <string name="media">Film &amp; Fotos</string>
+    <string name="costs">Kosten</string>
+    <string name="help">Hilfe &amp; Demo</string>
+    <string name="hint">Für Schnellzugriffe das App-Symbol auf dem Startbildschirm gedrückt halten.</string>
+    <string name="domain">biberstein-it.com</string>
+    <string name="browser_missing">Zum Öffnen von biberstein-it.com bitte einen Browser aktivieren.</string>
+</resources>

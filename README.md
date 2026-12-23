@@ -4,6 +4,8 @@
 
 [Zur geschützten Reiseseite](https://biberstein-it.com/davos/) · [Karte mit sieben Zielen](reise/orte.geojson) · [Reisedaten als JSON](reise/reise.json) · [Lokale Vorschau und Technik](ENTWICKLUNG.md)
 
+**Android** · [Davos2026.apk bei GitHub Actions](https://github.com/bibersteint/Davos-Webseite/actions/workflows/build-apk.yml) · [Installation und Updates](android/README.md)
+
 ![Rote Gondel über den Davoser Alpen](davos/panorama.webp)
 
 ## Unsere Skitage
@@ -102,7 +104,7 @@ Die persönliche 60-Sekunden-Demo hat deutsche Untertitel und einen gesprochenen
 
 ## Was ist in diesem Export enthalten?
 
-Stand vom 23. Dezember 2026, basierend auf Website-Version 17. Dieses private Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
+Stand vom 23. Dezember 2026, basierend auf Website-Version 17. Dieses Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
 
 Persönliche Telefonnummern, Nachnamen der Mitreisenden, Passwörter, Sitzungsschlüssel, Porträts und der Film bleiben ausserhalb von GitHub. Das gilt auch für die Gruppeneinträge aus Pinnwand, Fotoalbum, Kosten, Terminen, Treffpunkt und persönlichen Packlisten. Auch die Standortfreigaben, die Push-Abonnements, die Lesebestätigungen und der private Versandschlüssel bleiben ausserhalb des Exports.
 
