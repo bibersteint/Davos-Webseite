@@ -28,10 +28,10 @@ public class RoutesTest {
         assertNull(Routes.forAction(Routes.MAP.action() + "/other"));
     }
     @Test public void destinationsExistInTheExport() throws Exception {
-        Path web = Path.of(System.getProperty("davos.web"));
-        String page = Files.readString(web.resolve("home.html"));
-        String guide = Files.readString(web.resolve("help/guide.js"));
-        String manifest = Files.readString(web.resolve("manifest.webmanifest"));
+        Path web = java.nio.file.Paths.get(System.getProperty("davos.web"));
+        String page = new String(Files.readAllBytes(web.resolve("home.html")), java.nio.charset.StandardCharsets.UTF_8);
+        String guide = new String(Files.readAllBytes(web.resolve("help/guide.js")), java.nio.charset.StandardCharsets.UTF_8);
+        String manifest = new String(Files.readAllBytes(web.resolve("manifest.webmanifest")), java.nio.charset.StandardCharsets.UTF_8);
         assertTrue(manifest.matches("(?s).*\"start_url\"\\s*:\\s*\"/davos/\".*"));
         for (Routes route : Routes.values()) {
             if (route == Routes.HOME) continue;
