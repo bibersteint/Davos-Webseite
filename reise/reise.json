@@ -1,7 +1,11 @@
 {
-  "stand": "2026-12-23",
+  "stand": "2026-12-24",
   "quelle": "https://biberstein-it.com/davos/",
-  "website_version": 17,
+  "website_version": 18,
+  "videos": [
+    {"titel": "Zimmer 11 · Gesamtfilm mit Barabend", "datei": "davos/media/film.mp4", "sekunden": 180},
+    {"titel": "Davos in 60 Sekunden", "datei": "davos/help/demo.mp4", "sekunden": 60}
+  ],
   "zeitzone": "Europe/Zurich",
   "hotel": {
     "name": "Hotel Strela",

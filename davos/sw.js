@@ -12,15 +12,21 @@ self.addEventListener('push',event=>{
  let p={};
  try{p=event.data?.json()||{}}catch{}
  const id=/^[0-9a-f-]{36}$/.test(p.id)?p.id:'';
+ const chat=p.kind==='private-status' && /^[0-9a-f-]{36}$/.test(p.chat)?p.chat:'';
  const title=p.test?'Davos 2026 · Test':(id&&p.from?'Davos 2026 · '+p.from:'Davos 2026');
  const body=p.test?'Push ist auf diesem Gerät eingerichtet.':(id&&p.body||'Neue Nachricht auf eurer Pinnwand.');
  event.waitUntil(Promise.all([
-  self.registration.showNotification(title,{body,icon:'/davos/icon-192.png',tag:id?'davos-'+id:'davos-test',data:{id}}),
-  self.clients.matchAll({type:'window'}).then(list=>{for(const w of list)w.postMessage({type:'dv-update'})})
+  self.registration.showNotification(title,{body,icon:'/davos/icon-192.png',tag:chat?'davos-private-status':id?'davos-'+id:'davos-test',renotify:!!chat,data:chat?{chat}:{id}}),
+  chat?Promise.resolve():self.clients.matchAll({type:'window'}).then(list=>{for(const w of list)w.postMessage({type:'dv-update'})})
  ]));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
+ const chat=event.notification.data?.chat;
+ if(/^[0-9a-f-]{36}$/.test(chat)){
+   event.waitUntil(self.clients.openWindow('https://chatgpt.com/c/'+chat));
+   return;
+ }
  const raw=event.notification.data?.id;
  const id=/^[0-9a-f-]{36}$/.test(raw)?raw:'';
  const target='/davos/'+(id?'?nachricht='+id:'')+'#wand';

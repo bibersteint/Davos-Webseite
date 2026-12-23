@@ -24,8 +24,6 @@ for(const key of ['guide-button','guide-intro','guide','guide-movie','guide-watc
 assert.ok(!home.includes('/davos/hilfe/demo.mp4'));
 assert.ok(app.includes('/davos/hilfe/demo.mp4')&&app.includes('dv26:guide-pending'));
 assert.ok(!app.includes('/* help guide */'));
-import {existsSync} from 'node:fs';
-if(existsSync(new URL('../davos/help/demo.mp4',import.meta.url))){
 const data=await readFile(new URL('../davos/help/demo.mp4',import.meta.url));
 assert.ok(data.indexOf('moov')<data.indexOf('mdat'));
 const load=(method,extras={})=>worker.fetch(new Request(site+movie,{method,headers:{cookie:session,...extras}}),env);
@@ -41,10 +39,6 @@ for(const Range of ['bytes=3-2','bytes=0-2,4-5','bytes='+data.length+'-','bytes=
 const video=await expect(load('GET'));
 assert.match(video.headers.get('cache-control'),/no-store/);
 assert.ok(data.equals(Buffer.from(await video.arrayBuffer())));
-}else{
- await expect(call(movie,session),404);
- assert.ok(home.includes('https://biberstein-it.com/davos/#hilfe'));
-}
 for(const id of ['install','bell','wall','share','friends','photos','money','pack','wish']){
  const filename=id+'.webp';
  await expect(call(path+filename,''),401);

@@ -18,7 +18,7 @@ Der zweite Befehl zeigt zwei frisch erzeugte Testpasswörter im Terminal an. Öf
 | Gruppenansicht | [Davos öffnen](http://127.0.0.1:5173/davos/) |
 | Verwaltung | [Davos verwalten](http://127.0.0.1:5173/privat/davos/) |
 
-Mit **Strg+C** beendest du die Vorschau. Dabei gehen die lokalen Einträge und hochgeladenen Bilder verloren. Bei belegtem Port hilft `npm run dev -- --port 5174`. Die App ruft Wetter und Karten online ab. Private WhatsApp-Links sind in der Vorschau deaktiviert. Initialen ersetzen die Porträts und ein Hinweis ersetzt den Film.
+Mit **Strg+C** beendest du die Vorschau. Dabei gehen die lokalen Einträge und hochgeladenen Bilder verloren. Bei belegtem Port hilft `npm run dev -- --port 5174`. Die App ruft Wetter und Karten online ab. Private WhatsApp-Links sind in der Vorschau deaktiviert. Die Kontakte tragen Initialen. Beide Filme sind in der lokalen Vorschau enthalten.
 
 ## Aufbau
 
@@ -30,10 +30,11 @@ Mit **Strg+C** beendest du die Vorschau. Dabei gehen die lokalen Einträge und h
 | [davos/ski-weather.js](davos/ski-weather.js) | Prognose für Berg und Tal und Berechnung der Skiwetterbewertung |
 | [davos/wish](davos/wish/) | Fiktive Wetteransicht mit Sonnenaufgang |
 | [davos/map](davos/map/) | Karte mit Leaflet, swisstopo und Ortsauswahl |
+| [davos/media](davos/media/) | Gesamtfilm mit Barabend und Titelbild aus dem Film |
 | [davos/help](davos/help/) | Hilfedialog, Verweise auf App-Bereiche, Kapitel und neun Beispielbilder |
 | [davos/admin](davos/admin/) | Verwaltung, ZIP- und Excel-Export, Offline-Album |
 | [worker](worker/) | Anmeldungen, Sitzungen, Gruppen- und Verwaltungsfunktionen |
-| [drizzle](drizzle/) | Vier SQL-Dateien mit der Tabellenstruktur für eine leere Datenbank |
+| [drizzle](drizzle/) | Fünf SQL-Dateien mit der Tabellenstruktur für eine leere Datenbank |
 | [scripts](scripts/) | Build, lokale Testumgebung und automatische Prüfungen |
 
 Die Dateien im Ordner `reise` dokumentieren den Exportstand. Änderungen daran wirken sich weder auf den App-Code noch auf die Live-Seite aus.
@@ -46,7 +47,7 @@ Die produktive App arbeitet mit einem Cloudflare Worker. Für einen separaten Se
 
 | Name | Verwendung |
 | --- | --- |
-| `DB` | D1-Datenbank mit [Grundtabellen](drizzle/0000_davos.sql), [Löschrechten](drizzle/0001_davos_rights.sql), [Gruppen-Push](drizzle/0003_davos_push.sql) und [Standortfreigaben](drizzle/0004_davos_karte.sql) |
+| `DB` | D1-Datenbank mit [Grundtabellen](drizzle/0000_davos.sql), [Löschrechten](drizzle/0001_davos_rights.sql), [Gruppen-Push](drizzle/0003_davos_push.sql), [Standortfreigaben](drizzle/0004_davos_karte.sql) und [Statusbestätigung](drizzle/0006_davos_private_receipt.sql) |
 | `DAVOS_VAPID_PUBLIC` | Öffentlicher Anwendungsschlüssel für Web Push, P-256 unkomprimiert im Base64url-Format |
 | `DAVOS_VAPID_PRIVATE` | Privater VAPID-Schlüssel, nur als Servergeheimnis, im Base64url-Format |
 | `BUCKET` | R2-Speicher für Albumfotos |
@@ -79,13 +80,25 @@ Die Web-Push-Bibliothek in [worker/lib](worker/lib/) enthält `@block65/webcrypt
 
 Die Reiseanmeldung schützt die Hilfebilder und das Video. Der Worker stellt die Dateien unter `/davos/hilfe/` bereit. Die Dateien werden bei Bedarf geladen. Die App merkt sich die ausgeblendete Einführung pro Browser über `dv26:guide-v17`. Der Link `/davos/#hilfe` funktioniert auch nach der Anmeldung. Ein Sprung aus der Hilfe vergibt keine Berechtigungen und sendet keine Nachricht.
 
-Das Repository enthält neun WebP-Bilder mit Beispieldaten. Ohne die private MP4 zeigt die lokale Vorschau einen Link zur geschützten Demo der Gruppe. Um alle Kapitel lokal zu prüfen, lege eine Kopie von `Davos-App_Demo.mp4` als `davos/help/demo.mp4` ab und führe `npm test` aus. Die Datei bleibt über `.gitignore` ausgeschlossen. Der Test prüft dann zusätzlich HTTP-Bereichsanfragen, Spulen und den vollständigen Datenstrom.
+## Website-Version 18 und Medien
+
+Die beiden MP4-Dateien und die bebilderten Anleitungen gehören zum öffentlichen GitHub-Export vom 24. Dezember 2026. Beim lokalen Start sind beide Videos in der App eingebunden. Der Worker liefert sie nach der Reiseanmeldung in Blöcken zu 192 KiB. Mit `npm test` prüfst du die vollständigen Dateien, Sprünge innerhalb der Videos, den Filmspeicherknopf und die Zugriffsrechte.
+
+- [Zimmer 11](davos/media/film.mp4) enthält den vollständigen dreiminütigen Film mit Barabend, für den Export neu komprimiert auf 704 × 396 Pixel mit Stereo-Ton. Das Vorschaubild stammt aus der Sesselliftszene.
+- [Davos in 60 Sekunden](davos/help/demo.mp4) entspricht der in der App verwendeten Demo. Die neun Beispielbilder liegen unter [davos/help/images](davos/help/images/).
+- Die Anmeldung der Website gilt für die dort eingebundenen Inhalte. Die Dateien in diesem öffentlichen Repository kann jeder herunterladen.
+
+### Private Statusmeldungen
+
+Die zusätzliche Schnittstelle verarbeitet ausschliesslich drei vorgegebene Statuswerte. Sie hat keinen Postfachzugriff und schreibt nichts an die Pinnwand. [Der Test](scripts/check-private-status.mjs) verwendet ein simuliertes Gerät. Die Datenbank enthält höchstens eine Statusbestätigung mit Zeitfenster, Zeitstempel und Ergebnis.
+
+Die Funktion ist im Export deaktiviert. Sie erfordert ein vertrauenswürdiges Gateway, das die Identität prüft, eingehende Identitätsheader entfernt und verifizierte Angaben selbst setzt. Nur in dieser Umgebung darf `DAVOS_TRUSTED_MCP` aktiviert werden. Die Zuordnungen `DAVOS_STATUS_OWNER_HASH`, `DAVOS_STATUS_DEVICE_HASH` und `DAVOS_STATUS_CHAT` bleiben in der privaten Serverkonfiguration. Der öffentliche Export enthält weder diese Werte noch die produktiven Push-Schlüssel, Abonnements oder Chat-Links.
 
 Die einmalige persönliche Abschlussmeldung gehört ausschliesslich zur Veröffentlichung der Originalseite. Beim Bauen oder Testen dieses Exports werden keine Geräte darüber benachrichtigt.
 
 ## Herkunft
 
-Erster Export am 22. Dezember 2026 aus [Davos 2026](https://biberstein-it.com/davos/) mit Website-Version 14. Am 23. Dezember folgte Version 15 einschliesslich Gruppen-Push. Version 16 vom selben Tag ergänzt die Gruppenkarte und den Push-Versand zwischen Geräten mit gleichem Namen. Version 17 ergänzt die bebilderten Hilfethemen und den Videoplayer. Die gemeinsame Anmeldung und die Build-Skripte wurden auf Davos beschränkt. Alle übrigen Bereiche der Website, die produktive Konfiguration und die ursprüngliche Git-Historie sind getrennt geblieben. Es gibt keine automatische Veröffentlichung aus diesem Repository.
+Erster Export am 22. Dezember 2026 aus [Davos 2026](https://biberstein-it.com/davos/) mit Website-Version 14. Am 23. Dezember folgte Version 15 einschliesslich Gruppen-Push. Version 16 vom selben Tag ergänzt die Gruppenkarte und den Push-Versand zwischen Geräten mit gleichem Namen. Version 17 ergänzt die bebilderten Hilfethemen und den Videoplayer. Version 18 vom 23. Dezember enthält die private Statusfunktion. Der Export vom 24. Dezember ergänzt beide Videos und die öffentliche Handbuchfassung. Die gemeinsame Anmeldung und die Build-Skripte wurden auf Davos beschränkt. Alle übrigen Bereiche der Website, die produktive Konfiguration und die ursprüngliche Git-Historie sind getrennt geblieben. Es gibt keine automatische Veröffentlichung aus diesem Repository.
 
 - Hotelbild © Davos Klosters Mountains
 - [Leaflet-Lizenz](davos/map/leaflet/LICENSE) und [Lucide-Lizenz](davos/LICENSE-lucide)

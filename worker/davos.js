@@ -72,14 +72,15 @@ async function dvMedia(req,env,name,download,guide=false){
   if(range)h['Content-Range']='bytes '+a+'-'+b+'/'+file.size;
   if(!guide&&download&&video)h['Content-Disposition']='attachment; filename="Zimmer_11_Davos_Gesamtfilm.mp4"';
   if(req.method==='HEAD')return dvResponse(null,type,200,h);
-  const key=guide?null:await crypto.subtle.importKey('raw',dvBytes(env.DAVOS_MEDIA_KEY),'AES-GCM',false,['decrypt']);
+  const plain=guide||(file.published===true&&(name==='film.mp4'||name==='poster.webp'));
+  const key=plain?null:await crypto.subtle.importKey('raw',dvBytes(env.DAVOS_MEDIA_KEY),'AES-GCM',false,['decrypt']);
   const chunkSize=192*1024;
   let index=Math.floor(a/chunkSize);
   const body=new ReadableStream({
     async pull(controller){
       const i=index++,offset=i*chunkSize;
       const block=dvBytes(file.chunks[i]);
-      const decoded=guide?block:await crypto.subtle.decrypt({name:'AES-GCM',iv:block.subarray(0,12),additionalData:encoder.encode(name+'/'+i)},key,block.subarray(12));
+      const decoded=plain?block:await crypto.subtle.decrypt({name:'AES-GCM',iv:block.subarray(0,12),additionalData:encoder.encode(name+'/'+i)},key,block.subarray(12));
       controller.enqueue(new Uint8Array(decoded).subarray(Math.max(a-offset,0),b-offset+1));
       if(offset+chunkSize>b) controller.close();
     }

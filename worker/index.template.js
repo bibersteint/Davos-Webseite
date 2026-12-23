@@ -166,6 +166,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if(path==='/mcp')return dvPrivateTools(request,env);
     if (path === "/davos" || path.startsWith("/davos/")) {
       try { return await davos(request,env,url); }
       catch { return path.startsWith("/davos/api/") ? dvJson({error:"Verbindung fehlgeschlagen. Bitte versuche es erneut."},503) : dvLogin("Dienst vorübergehend nicht verfügbar. Versuche es erneut.",503); }

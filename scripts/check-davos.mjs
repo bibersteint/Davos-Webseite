@@ -127,9 +127,6 @@ for(const path of ['api/state','admin.css','admin.js','archive.js','media/film.m
  await status(get(admin+path),401);
  await status(get(admin+path,ta),401);
  await status(get(admin+path,'biberstein_private=1234567890.fake'),401);
- if(path==='media/film.mp4'&&!hasMedia){
-   await status(get(admin+path,priorToken),404);continue;
- }
  const resp=await status(get(admin+path,priorToken,{method:path==='media/film.mp4'?'HEAD':'GET'}),200);
  assert.match(resp.headers.get('Cache-Control'),/no-store/);
 }
@@ -137,7 +134,8 @@ const adminState=async()=>await (await status(get(admin+'api/state',priorToken),
 const initial=await adminState();
 assert.equal(initial.rows.length,6);
 assert.equal(initial.rows.find(r=>r.kind==='photo').bytes,photo.length);
-assert.equal(initial.media.length,hasMedia?8:2);
+assert.equal(initial.media.length,hasMedia?8:4);
+for(const name of ['film.mp4','poster.webp'])assert.ok(initial.media.some(m=>m.file===name&&m.bytes>0));
 assert.doesNotMatch(JSON.stringify(initial),/separate-local-test|davos-local-test|mobiles|dv_sessions|dv_attempts|biberstein_private/);
 const denied={photo:false,note:false,expense:false,plan:false,spot:false};
 assert.deepEqual(initial.policy,{permissions:denied,revision:0});
@@ -187,8 +185,25 @@ const savedChecks=(await data(tb)).filter(row=>row.kind==='check');
 assert.equal(savedChecks.find(r=>r.item===5&&r.person===1).on,true);
 assert.deepEqual([0,1,2,3].map(p=>savedChecks.find(r=>r.item===12&&r.person===p).on),[true,true,false,true]);
 console.log('PASS private weather, map assets, wellness and four independent packing lists');
-await status(get(base+'media/film.mp4',ta,{headers:{Range:'bytes=50000000-'}}),hasMedia?416:404);
-if(!hasMedia)assert.doesNotMatch(page,/media\/(film|poster|tom|christian|roger|evelin)\./);
+await status(get(base+'media/film.mp4',ta,{headers:{Range:'bytes=50000000-'}}),416);
+if(!hasMedia)assert.doesNotMatch(page,/media\/(tom|christian|roger|evelin)\./);
+assert.ok(page.includes('src="/davos/media/film.mp4"'));
+assert.ok(page.includes('poster="/davos/media/poster.webp"'));
+const publicMovie=readFileSync(new URL('../davos/media/film.mp4',import.meta.url));
+assert.equal(publicMovie.toString('ascii',4,8),'ftyp');
+assert.ok(publicMovie.indexOf('moov')>0&&publicMovie.indexOf('moov')<publicMovie.indexOf('mdat'));
+const film=await status(get(base+'media/film.mp4',ta),200);
+assert.equal(film.headers.get('Content-Type'),'video/mp4');
+assert.ok(publicMovie.equals(Buffer.from(await film.arrayBuffer())));
+for(const [range,start,end] of [['bytes=0-1',0,2],['bytes=195000-210000',195000,210001],['bytes=-500',-500]]){
+ const part=await status(get(base+'media/film.mp4',tb,{headers:{Range:range}}),206);
+ assert.ok(publicMovie.subarray(start,end).equals(Buffer.from(await part.arrayBuffer())));
+}
+const save=await status(get(base+'media/film.mp4?download',ta,{method:'HEAD'}),200);
+assert.match(save.headers.get('Content-Disposition'),/attachment/);
+const cover=await status(get(base+'media/poster.webp',ta),200);
+assert.equal(cover.headers.get('Content-Type'),'image/webp');
+assert.ok(readFileSync(new URL('../davos/media/poster.webp',import.meta.url)).equals(Buffer.from(await cover.arrayBuffer())));
 const contacts=env.DAVOS_MOBILES;
 env.DAVOS_MOBILES='[]';
 const offlinePage=await(await status(get(base,ta),200)).text();
@@ -203,7 +218,7 @@ if(mediaKey){
  console.log(file,bytes.length,digest(bytes));
  if(file==='film.mp4'){
   assert.equal(bytes.toString('ascii',4,8),'ftyp');
-  for(const [range,left,right] of [['bytes=0-1',0,2],['bytes=190000-204800',190000,204801],['bytes=-500',-500,undefined],['bytes=7500000-',7500000,undefined]]){
+  for(const [range,left,right] of [['bytes=0-1',0,2],['bytes=190000-204800',190000,204801],['bytes=-500',-500,undefined],['bytes=2000000-',2000000,undefined]]){
    const part=await status(get(base+'media/'+file,tb,{headers:{Range:range}}),206);
    assert.deepEqual(Buffer.from(await part.arrayBuffer()),bytes.subarray(left,right));
   }

@@ -8,6 +8,16 @@
 
 ![Rote Gondel über den Davoser Alpen](davos/panorama.webp)
 
+## Filme und Handbuch
+
+| Datei | Inhalt |
+| --- | --- |
+| [Zimmer 11 · Davos](davos/media/film.mp4) | 3 Minuten mit Bettstreit, Sessellift und Barabend · 7,4 MB · [MP4 öffnen](https://raw.githubusercontent.com/bibersteint/Davos-Webseite/main/davos/media/film.mp4) |
+| [Davos in 60 Sekunden](davos/help/demo.mp4) | App-Demo mit deutschem Kommentar und Untertiteln · 3,9 MB · [MP4 öffnen](https://raw.githubusercontent.com/bibersteint/Davos-Webseite/main/davos/help/demo.mp4) |
+| [Betriebshandbuch](docs/Betriebshandbuch_biberstein-it.com.pdf) | Website-Version 18 · Stand 24. Dezember 2026 · Kapitel 10 für den Export und Kapitel 15 für den privaten Push-Status |
+
+Diese Dateien sind auf GitHub öffentlich abrufbar. Die [Davos-App](https://biberstein-it.com/davos/) verlangt weiterhin das Gruppenpasswort.
+
 ## Unsere Skitage
 
 | Datum | Vorschlag | Fixpunkt |
@@ -100,16 +110,16 @@ Auf der [Pinnwand](https://biberstein-it.com/davos/#wand) stehen sechs bearbeitb
 
 Tippe auf das Fragezeichen links neben der Glocke oder öffne die [Hilfe der Davos-App](https://biberstein-it.com/davos/#hilfe). Neun bebilderte Anleitungen führen dich zu Installation, Push, Pinnwand, Standortfreigabe, Gruppenkarte, Fotoalbum, Kosten, Packliste und Wunschwetter. Der Link unter jeder Anleitung öffnet den zugehörigen Bereich. Du entscheidest, ob du etwas teilst.
 
-Die persönliche 60-Sekunden-Demo hat deutsche Untertitel und einen gesprochenen Kommentar. In der App springst du über «Im Video» direkt zum jeweiligen Kapitel. Die Packliste ist als Bildanleitung verfügbar. Die MP4 bleibt bei der Gruppe und ist wie der Film «Zimmer 11» vom Export ausgenommen.
+Die persönliche 60-Sekunden-Demo hat deutsche Untertitel und einen gesprochenen Kommentar. In der App springst du über «Im Video» direkt zum jeweiligen Kapitel. Die Packliste ist als Bildanleitung verfügbar.
 
 ## Was ist in diesem Export enthalten?
 
-Stand vom 23. Dezember 2026, basierend auf Website-Version 17. Dieses Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
+Stand vom 24. Dezember 2026, basierend auf Website-Version 18. Dieses Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
 
-Persönliche Telefonnummern, Nachnamen der Mitreisenden, Passwörter, Sitzungsschlüssel, Porträts und der Film bleiben ausserhalb von GitHub. Das gilt auch für die Gruppeneinträge aus Pinnwand, Fotoalbum, Kosten, Terminen, Treffpunkt und persönlichen Packlisten. Auch die Standortfreigaben, die Push-Abonnements, die Lesebestätigungen und der private Versandschlüssel bleiben ausserhalb des Exports.
+Persönliche Telefonnummern, Passwörter, Sitzungsschlüssel und die separaten Kontaktporträts bleiben ausserhalb des Exports. Das gilt auch für die Gruppeneinträge aus Pinnwand, Fotoalbum, Kosten, Terminen, Treffpunkt und persönlichen Packlisten. Auch die Standortfreigaben, die Push-Abonnements, die Lesebestätigungen und der private Versandschlüssel bleiben ausserhalb des Exports.
 
 ## Betriebshandbuch
 
-[Betriebshandbuch_biberstein-it.com.pdf](docs/Betriebshandbuch_biberstein-it.com.pdf) · Website-Version 17 · Stand 23. Dezember 2026
+[Betriebshandbuch_biberstein-it.com.pdf](docs/Betriebshandbuch_biberstein-it.com.pdf) · Website-Version 18 · Stand 24. Dezember 2026
 
-Das Handbuch beschreibt die Verwaltung von biberstein-it.com, die Sicherung der Davos-Gruppendaten und die Rehkitzrettung. Es enthält persönliche Angaben und ist für den internen Gebrauch bestimmt.
+Das Handbuch beschreibt die Verwaltung von biberstein-it.com, die Sicherung der Davos-Gruppendaten und die Rehkitzrettung. Die öffentliche Fassung lässt die private E-Mail-Adresse weg. Die persönlichen Push-Einstellungen der Live-Seite sind im Export deaktiviert.

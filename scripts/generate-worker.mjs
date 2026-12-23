@@ -62,48 +62,32 @@ const guideDialog=await load('help/dialog.html'), guideCode=await load('help/gui
 dv.home=dv.home.replace('<!--guide-dialog-->',()=>guideDialog);
 dv.app=dv.app.replace('/* help guide */',()=>guideCode);
 dv.css+='\n'+await load('help/guide.css');
-// Keep guide media out of the public PWA's asset list. The authenticated
-// handler reads 192 KiB blocks so a seek never needs to decode the full movie.
-dv.guideFiles={};
-for(const file of ['demo.mp4',...['install','bell','wall','share','friends','photos','money','pack','wish'].map(name=>name+'.webp')]){
- let buf;
- try{
-  buf=await readFile(path.join(root,'davos','help',...(file.endsWith('.mp4')?[]:['images']),file));
- }catch(error){
-  if(file==='demo.mp4'&&error.code==='ENOENT')continue;
-  throw error;
- }
+// Both MP4s are part of this export. The travel app still requires a valid
+// session and serves individual blocks for byte-range playback.
+async function packFile(relative){
+ const buf=await readFile(path.join(root,'davos',relative));
  const chunks=[],step=192*1024;
  for(let i=0;i<buf.length;i+=step)chunks.push(buf.subarray(i,i+step).toString('base64'));
- dv.guideFiles[file]={chunks,size:buf.length};
+ return {chunks,size:buf.length};
 }
-
-// The personalised movie stays with the group. Keep the illustrated help
-// functional when building just the private repository without the local MP4.
-if(!dv.guideFiles['demo.mp4']){
- dv.home=dv.home
-   .replace('Hilfe und Demo-Video','Hilfe zur Davos-App')
-   .replace('Hilfe und Demo-Video','Hilfe zur Davos-App')
-   .replace('60 Sekunden für die erste Tour','Neun kurze Anleitungen')
-   .replace('<button type="button" id="guide-watch"', '<p class="hint">Die persönliche Demo findest du nach der Anmeldung in der <a href="https://biberstein-it.com/davos/#hilfe" rel="noreferrer">Davos-App der Gruppe</a>.</p><button type="button" id="guide-watch"');
- dv.css+='\n#guide-watch, #guide-topics [data-at]{display:none!important}';
+dv.guideFiles={'demo.mp4':await packFile('help/demo.mp4')};
+for(const id of ['install','bell','wall','share','friends','photos','money','pack','wish']){
+ dv.guideFiles[id+'.webp']=await packFile('help/images/'+id+'.webp');
 }
 const adminIcons=await load('icons.json');
 dv.admin={page:await load('admin/index.html'),css:await load('admin/admin.css'),
   'admin.js':(await load('admin/admin.js')).replace('__ICONS__',()=>adminIcons),
   'archive.js':await load('admin/archive.js')};
-const server=(await Promise.all(['davos.js','admin.js','lib/webpush.js','push.js','positions.js'].map(f=>readFile(path.join(root,'worker',f),'utf8')))).join('\n');
-// Portraits and video stay private. A separate, local media file is optional.
+const server=(await Promise.all(['davos.js','admin.js','lib/webpush.js','push.js','positions.js','private-status.js'].map(f=>readFile(path.join(root,'worker',f),'utf8')))).join('\n');
+// Optional local portraits remain encrypted and outside the export.
 try {
   dv.vault=JSON.parse(await load('vault.json'));
 } catch (error) {
   if (error.code!=='ENOENT') throw error;
 }
-if (!dv.vault['film.mp4']) {
-  dv.home=dv.home
-    .replace(/<a href="#film" class="teaser">.*?<\/a>/,'')
-    .replace(/<article class="card cinema">[\s\S]*?<\/article>/,
-      '<article class="card cinema"><h2>Zimmer 11 · Davos</h2><p>Der private Film ist nur auf der Reiseseite der Gruppe verfügbar.</p></article>');
+// Explicit allowlist for the unencrypted film and its own cover.
+for(const file of ['film.mp4','poster.webp']){
+ dv.vault[file]={...await packFile('media/'+file),published:true};
 }
 dv.home=dv.home.replace(/<span class="avatar face(\d)"><img [^>]*src="\/davos\/media\/([a-z]+\.webp)"[^>]*><\/span>/g,
   (html,i,file)=>dv.vault[file]?html:'<span aria-hidden="true" class="avatar initial">'+['C','E','R','T'][i]+'</span>');

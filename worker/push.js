@@ -65,12 +65,15 @@ async function dvSubscription(s){
  }catch{return null}
 }
 async function dvDispatch(env,row,note=null){
- // Only an explicit test, or a committed note, can reach this path.
+ // Group notes and device tests retain their existing payload policies.
+ const data=note?{id:note.id,...(row.preview?{from:dvChatNames[note.person],body:Array.from(note.text).slice(0,170).join('')}:{})}:{test:true};
+ return dvSendPayload(env,row,data,note?1800:120);
+}
+async function dvSendPayload(env,row,data,ttl){
  try{
   const sub=JSON.parse(row.subscription);
   if(!dvPushEndpoint(sub.endpoint))return false;
-  const data=note?{id:note.id,...(row.preview?{from:dvChatNames[note.person],body:Array.from(note.text).slice(0,170).join('')}:{})}:{test:true};
-  const payload=await dvWebPush.buildPushPayload({data,options:{ttl:note?1800:120,urgency:'high'}},sub,{
+  const payload=await dvWebPush.buildPushPayload({data,options:{ttl,urgency:'high'}},sub,{
    subject:'mailto:info@biberstein-it.com',publicKey:env.DAVOS_VAPID_PUBLIC,privateKey:env.DAVOS_VAPID_PRIVATE
   });
   // The runtime computes the byte length from the binary body.

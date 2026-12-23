@@ -19,6 +19,9 @@ worker/index.js
 *.zip
 *.xlsx
 *.mp4
+# Only these two Davos videos are published with this export.
+!/davos/media/film.mp4
+!/davos/help/demo.mp4
 davos/vault.json
 private/
 backups/
