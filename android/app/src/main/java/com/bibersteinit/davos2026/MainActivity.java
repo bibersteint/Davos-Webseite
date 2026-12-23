@@ -2,6 +2,10 @@ package com.bibersteinit.davos2026;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
+import androidx.browser.customtabs.CustomTabsServiceConnection;
+import androidx.browser.customtabs.CustomTabsSession;
+import androidx.browser.trusted.TrustedWebActivityIntentBuilder;
 import android.content.Intent;
 import android.content.pm.ShortcutInfo;
 import android.content.pm.ShortcutManager;
@@ -19,6 +23,22 @@ import java.util.Collections;
 import java.util.List;
 
 public final class MainActivity extends Activity {
+    private String browserPackage;
+    private CustomTabsSession session;
+    private boolean bound;
+    private final CustomTabsServiceConnection connection = new CustomTabsServiceConnection() {
+        @Override public void onCustomTabsServiceConnected(ComponentName name, CustomTabsClient client) {
+            if (!isDestroyed()) session = client.newSession(null);
+        }
+        @Override public void onServiceDisconnected(ComponentName name) { session = null; }
+    };
+
+    @Override protected void onDestroy() {
+        if (bound) unbindService(connection);
+        session = null;
+        super.onDestroy();
+    }
+
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         setContentView(R.layout.home);
@@ -42,10 +62,27 @@ public final class MainActivity extends Activity {
         bind(R.id.media, Routes.MEDIA);
         bind(R.id.costs, Routes.COSTS);
         bind(R.id.help, Routes.HELP);
+        pocket(R.id.pack, "pack");
+        pocket(R.id.places, "places");
+        pocket(R.id.split, "split");
+        pocket(R.id.privacy, "privacy");
+        pocket(R.id.push_info, "push");
+        browserPackage = CustomTabsClient.getPackageName(this,
+                Collections.singletonList("com.android.chrome"));
+        if (browserPackage != null) {
+            try {
+                bound = CustomTabsClient.bindCustomTabsService(this,browserPackage,connection);
+            } catch (SecurityException ignored) { bound = false; }
+        }
         if (saved == null) {
             shortcuts();
             handleShortcut(getIntent());
         }
+    }
+
+    private void pocket(int id, String section) {
+        findViewById(id).setOnClickListener(v -> startActivity(
+                new Intent(this, PocketActivity.class).putExtra("section", section)));
     }
 
     private void bind(int id, Routes page) {
@@ -67,6 +104,17 @@ public final class MainActivity extends Activity {
         Uri url = Uri.parse(page.url());
         CustomTabColorSchemeParams colors = new CustomTabColorSchemeParams.Builder()
                 .setToolbarColor(getColor(R.color.ink)).build();
+        // Browsers only hide their address bar when Digital Asset Links verifies
+        // the installed signing certificate. An unverified site stays a Custom Tab.
+        if (session != null) {
+            try {
+                new TrustedWebActivityIntentBuilder(url).setDefaultColorSchemeParams(colors)
+                        .build(session).launchTrustedWebActivity(this);
+                return;
+            } catch (ActivityNotFoundException | SecurityException | IllegalStateException ignored) {
+                session = null;
+            }
+        }
         CustomTabsIntent tab = new CustomTabsIntent.Builder()
                 .setDefaultColorSchemeParams(colors)
                 .setUrlBarHidingEnabled(true)
@@ -74,8 +122,7 @@ public final class MainActivity extends Activity {
                 .setShareState(CustomTabsIntent.SHARE_STATE_OFF)
                 .build();
         // Share the user's browser profile with the installed web app when possible.
-        String provider = CustomTabsClient.getPackageName(this,
-                Collections.singletonList("com.android.chrome"));
+        String provider = browserPackage;
         if (provider != null) {
             try {
                 tab.intent.setPackage(provider);

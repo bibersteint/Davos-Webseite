@@ -47,3 +47,14 @@ jobs:
             android/out/SHA256SUMS.txt
             android/out/manifest.xml
           if-no-files-found: error
+      - name: Bundle auf Android testen und Store-Bilder aufnehmen
+        working-directory: android
+        timeout-minutes: 10
+        run: bash ci/device.sh
+      - name: Bildschirmaufnahmen sichern
+        if: ${{ always() && hashFiles('android/screens/*.png') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Davos2026-Play-Screens
+          path: android/screens/*.png
+          if-no-files-found: error

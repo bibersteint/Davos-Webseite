@@ -19,3 +19,9 @@ bash ci/check-bundle.sh
 ```
 
 Unter Windows lässt sich der erste Befehl mit `gradlew.bat` ausführen. Das Ergebnis liegt in `app/build/outputs/bundle/release/app-release.aab`. Die GitHub-Version verwendet 10000 plus Laufnummer als Versionscode. Vor dem nächsten Upload immer die bisherige Play-Version prüfen.
+
+## Store und Datenschutz
+
+Packliste, öffentliche Adressen und der Kostenrechner funktionieren ohne Gruppenpasswort. Die Gruppenansicht läuft im Browserprofil. Eine Trusted Web Activity prüft die Domain. Solange die Zuordnung zum App-Signaturzertifikat von Google Play fehlt, bleibt die Adressleiste sichtbar. Auch ein normaler Custom Tab oder ein externer Browser kann die Reisegruppe öffnen.
+
+Informationen zum Datenschutz sind in der App ohne Anmeldung lesbar. Der Android-Test verwendet nur lokale Beispieldaten. Der Workflow prüft die Speicherung nach einem Neustart und erstellt vier unbearbeitete Smartphone-Aufnahmen.

@@ -1,0 +1,28 @@
+Datenschutzerklärung für Davos 2026
+Stand 23. Dezember 2026
+
+Kontakt und Löschung
+
+Für Auskunft, Berichtigung und Löschung erreichst du den Betreiber der App Davos 2026 über «Kontakt und Datenlöschung» am Ende dieser Ansicht oder über «Kontakt» auf biberstein-it.com. Beschreibe, welchen Eintrag du meinst. Bitte sende keine Passwörter.
+
+Auf deinem Gerät
+
+Packliste, Adressen und Kostenrechner funktionieren ohne Anmeldung. Die App merkt sich die Häkchen der lokalen Packliste in ihrem privaten Gerätespeicher. Entferne einzelne Häkchen oder lösche die App-Daten, um sie zurückzusetzen. Beträge und Personenzahl im Rechner werden nicht an die Reisegruppe übertragen. Die App enthält weder Werbung noch Analyse-SDKs. Sie liest keine Kontakte und führt keine Ortung im Hintergrund durch.
+
+Geschützter Bereich
+
+Erst beim Öffnen eines Gruppenziels verbindet sich dein Browser mit biberstein-it.com. Für die Übertragung und zum Schutz der Anmeldung werden u. a. IP-Adresse, Anfragezeit, Browserinformationen und eine Sitzungskennung verarbeitet. Zur Begrenzung von Anmeldeversuchen wird eine abgeleitete Kennung verwendet. Die Gruppensitzung gilt höchstens sieben Tage. Die freiwillige Zuordnung eines Geräts zu einem ausgewählten Namen gilt bis zu 30 Tage. Du kannst dich abmelden und die Website-Daten im Browser löschen. Lokale Darstellungs- und Auswahleinstellungen bleiben dort bis zum Löschen gespeichert.
+
+Was die Gruppe sieht
+
+Der geschützte Bereich ist für eine geschlossene Reisegruppe bestimmt. Wer den Zugang kennt, kann die dort geteilten Einträge sehen. Dazu gehören je nach Nutzung Namen, Kontaktlinks, Termine, Packlisten, Ausgaben, Texte, Lesebestätigungen, Fotos und Treffpunkte. Die Verwaltung kann Einträge löschen und Reiseinhalte exportieren. Wähle nur Bilder aus, die du teilen darfst. Gruppeninhalte bleiben bis zur Löschung oder zum Ende des Angebots gespeichert. Die Deinstallation löscht keine geteilten Daten oder bereits heruntergeladenen Kopien.
+
+Standort und Nachrichten
+
+Den Standort fragt die Webseite erst nach einer entsprechenden Aktion und mit deiner Browserfreigabe ab. «Nur für mich orten» sendet keinen Gruppenstandort. Beim Teilen sehen Berechtigte den letzten Punkt mit Messzeit und Genauigkeit. Die Freigabe gilt je nach Auswahl 30 Minuten, zwei Stunden oder bis 17 Uhr Ortszeit. «Hier bin ich!» teilt einen Punkt für 30 Minuten. Mit «Teilen beenden» kannst du die Freigabe vorzeitig löschen. Abgelaufene Punkte sind nicht mehr sichtbar und werden bei späteren Abrufen oder Anmeldungen bereinigt. Nachrichtentexte und manuell gesetzte Treffpunkte bleiben davon getrennt gespeichert.
+
+Für freiwillige Web-Push-Nachrichten werden ein Gerätebezug, eine Zustelladresse mit Schlüsseldaten, Empfangseinstellungen und bei Bedarf Lesestatus verarbeitet. Der Push-Dienst des Browsers übernimmt die verschlüsselte Zustellung. Bei aktivierter Vorschau kann Text auf dem Sperrbildschirm erscheinen. Zum Beenden Push über die Glocke ausschalten. Die Website-Berechtigungen für Mitteilungen und Standort lassen sich auch im Browser entziehen.
+
+Betrieb und externe Dienste
+
+Die Webseite nutzt ChatGPT Sites mit Cloudflare für Hosting, Datenbank und Objektspeicher. Die Kommunikation mit der Webseite erfolgt über HTTPS. Bei Wetter- und Kartenabrufen erhalten Open-Meteo und die Kartendienste des Bundes technisch nötige Verbindungsdaten und die jeweils abgefragten Wetterorte oder Kartenausschnitte. Beim Öffnen einer Route wird das gewählte Ziel an Google Maps übergeben. Bei externen Links etwa zu WhatsApp gelten die Datenschutzangaben der jeweiligen Anbieter. Die Verarbeitung kann auch ausserhalb der Schweiz erfolgen. Wir verkaufen keine Daten. Für die Bearbeitung eines Löschbegehrens kann eine Prüfung der Zuordnung erforderlich sein.

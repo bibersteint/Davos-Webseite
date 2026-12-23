@@ -20,10 +20,10 @@
         <item name="android:layout_weight">1</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_margin">5dp</item>
-        <item name="android:minHeight">100dp</item>
+        <item name="android:minHeight">84dp</item>
         <item name="android:paddingHorizontal">8dp</item>
-        <item name="android:paddingVertical">16dp</item>
-        <item name="android:drawablePadding">10dp</item>
+        <item name="android:paddingVertical">11dp</item>
+        <item name="android:drawablePadding">7dp</item>
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/ink</item>
@@ -36,5 +36,27 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:orientation">horizontal</item>
         <item name="android:baselineAligned">false</item>
+    </style>
+    <style name="LocalTile" parent="DavosTile">
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingHorizontal">3dp</item>
+        <item name="android:minHeight">72dp</item>
+    </style>
+    <style name="SectionTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginHorizontal">6dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:layout_marginBottom">5dp</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+    <style name="BottomLink" parent="@android:style/Widget.Material.Light.Button.Borderless">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/blue</item>
     </style>
 </resources>

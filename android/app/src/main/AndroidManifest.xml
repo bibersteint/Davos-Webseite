@@ -19,6 +19,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Davos"
         android:usesCleartextTraffic="false">
+        <meta-data android:name="asset_statements" android:resource="@string/asset_statements"/>
+        <activity android:name=".PocketActivity" android:exported="false"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"

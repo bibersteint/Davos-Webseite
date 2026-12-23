@@ -13,4 +13,12 @@
     <string name="hint">Für Schnellzugriffe das App-Symbol auf dem Startbildschirm gedrückt halten.</string>
     <string name="domain">biberstein-it.com</string>
     <string name="browser_missing">Zum Öffnen von biberstein-it.com bitte einen Browser aktivieren.</string>
+    <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://biberstein-it.com\"}}]</string>
+    <string name="pack">Packliste</string>
+    <string name="places">Adressen</string>
+    <string name="split">Rechner</string>
+    <string name="local">Für unterwegs</string>
+    <string name="protected_area">Reisegruppe · mit Passwort</string>
+    <string name="privacy">Datenschutz</string>
+    <string name="push_info">Anmeldung und Push</string>
 </resources>

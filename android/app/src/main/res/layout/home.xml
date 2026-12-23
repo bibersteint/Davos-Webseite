@@ -22,7 +22,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="174dp"
+                android:minHeight="150dp"
                 android:orientation="vertical"
                 android:gravity="center_vertical"
                 android:background="@drawable/shadow"
@@ -50,8 +50,18 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="13dp"
-            android:paddingTop="13dp"
+            android:paddingTop="8dp"
             android:paddingBottom="18dp">
+            <TextView style="@style/SectionTitle" android:text="@string/local"/>
+            <LinearLayout style="@style/DavosRow">
+                <Button android:id="@+id/pack" style="@style/LocalTile"
+                    android:drawableTop="@drawable/ic_pack" android:text="@string/pack"/>
+                <Button android:id="@+id/places" style="@style/LocalTile"
+                    android:drawableTop="@drawable/ic_places" android:text="@string/places"/>
+                <Button android:id="@+id/split" style="@style/LocalTile"
+                    android:drawableTop="@drawable/ic_split" android:text="@string/split"/>
+            </LinearLayout>
+            <TextView style="@style/SectionTitle" android:text="@string/protected_area"/>
             <Button
                 android:id="@+id/overview"
                 style="@style/DavosTile"
@@ -95,6 +105,10 @@
                 android:text="@string/hint"
                 android:textSize="14sp"
                 android:textColor="@color/quiet"/>
+            <LinearLayout style="@style/DavosRow" android:gravity="center">
+                <Button style="@style/BottomLink" android:id="@+id/push_info" android:text="@string/push_info"/>
+                <Button style="@style/BottomLink" android:id="@+id/privacy" android:text="@string/privacy"/>
+            </LinearLayout>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

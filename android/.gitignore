@@ -13,3 +13,4 @@ out/
 *.idsig
 key.properties
 keystore.properties
+screens/
