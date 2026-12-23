@@ -72,6 +72,13 @@
       <p class="hint">«Nur ich» erfordert deinen Privat-Zugang. Bei «Gruppe» dürfen alle mit dem Davos-Passwort auch fremde Einträge löschen. Beim Treffpunkt gilt das ebenfalls fürs Ändern.</p>
     </section>
   </div>
+  <section class="card content" id="pushAdmin">
+    <div class="row dv-admin-header"><h2>Gruppen-Push</h2><button id="pushSwitch" type="button" disabled>Push pausieren</button></div>
+    <p class="hint" id="pushSummary">Geräte werden geladen …</p>
+    <div id="pushPeople"></div>
+    <p class="hint dv-admin-notice">Senden und Empfangen gelten pro Name auf allen Geräten. Die Pinnwand bleibt auch bei pausiertem Push aktiv. Eine Testnachricht geht nur an das gewählte Gerät.</p>
+    <p role="status" id="pushResult" hidden></p>
+  </section>
   <section class="card content">
     <div class="row"><h2>Inhalte verwalten</h2><span id="number"></span></div>
     <div id="tabs" role="group" aria-label="Art der Einträge"></div>

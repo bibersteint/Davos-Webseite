@@ -23,6 +23,9 @@ const load = (file) => readFile(path.join(root, "davos", file), 'utf8');
 const meta=await load('meta.html'), install=await load('install.html');
 const html=async f=>(await load(f)).replace('<!--meta-->',()=>meta).replace('<!--install-->',()=>install);
 const dv={login:await html('login.html'),home:await html('home.html'),app:await load('app.js'),css:await load('app.css'),public:{},vault:{}};
+const messages=await load('messages.js');
+dv.app=dv.app.replace('/* davos messages */',()=>messages);
+dv.css+='\n'+await load('messages.css');
 dv.app=dv.app.replace('__PACKING__',()=>JSON.stringify(packing));
 // Reuse the independently tested forecast functions in the protected app.
 const skiForecast=(await load('ski-weather.js')).replace(/^export /gm,'');
@@ -56,7 +59,7 @@ const adminIcons=await load('icons.json');
 dv.admin={page:await load('admin/index.html'),css:await load('admin/admin.css'),
   'admin.js':(await load('admin/admin.js')).replace('__ICONS__',()=>adminIcons),
   'archive.js':await load('admin/archive.js')};
-const server=await readFile(path.join(root,'worker/davos.js'),'utf8')+'\n'+await readFile(path.join(root,'worker/admin.js'),'utf8');
+const server=(await Promise.all(['davos.js','admin.js','lib/webpush.js','push.js'].map(f=>readFile(path.join(root,'worker',f),'utf8')))).join('\n');
 // Portraits and video stay private. A separate, local media file is optional.
 try {
   dv.vault=JSON.parse(await load('vault.json'));

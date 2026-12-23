@@ -78,14 +78,20 @@ Im Fanzelt beim Eisstadion gibt es laut Reiseseite eine Grossleinwand. Für Änd
 - [ ] Kleider für den Abend
 - [ ] Badehosen
 
+## Gruppen-Push und Pinnwand
+
+Öffne die [Davos-App](https://biberstein-it.com/davos/). Wähle über die Glocke deinen Namen und tippe auf «Gerät einrichten». Mit «Push aktivieren» erlaubst du Benachrichtigungen. Auf dem iPhone öffnest du zuerst die App über das Gondel-Symbol auf dem Home-Bildschirm.
+
+Auf der [Pinnwand](https://biberstein-it.com/davos/#wand) stehen sechs bearbeitbare Schnellnachrichten bereit. «Auf der Pinnwand teilen» veröffentlicht den Text still. «An alle als Push senden» benachrichtigt zusätzlich die anderen Teilnehmer mit aktivem Push. Öffnest du eine Nachricht, kann die Gruppe deinen Lesestatus sehen. Der kleine Link «Davos verwalten» in der Fusszeile führt zum geschützten Adminbereich.
+
 ## Was ist in diesem Export enthalten?
 
-Stand vom 22. Dezember 2026, basierend auf Website-Version 14. Dieses private Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
+Stand vom 23. Dezember 2026, basierend auf Website-Version 15. Dieses private Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
 
-Persönliche Telefonnummern, Nachnamen der Mitreisenden, Passwörter, Sitzungsschlüssel, Porträts und der Film bleiben ausserhalb von GitHub. Das gilt auch für die Gruppeneinträge aus Pinnwand, Fotoalbum, Kosten, Terminen, Treffpunkt und persönlichen Packlisten. Diese Informationen bleiben in der geschützten App.
+Persönliche Telefonnummern, Nachnamen der Mitreisenden, Passwörter, Sitzungsschlüssel, Porträts und der Film bleiben ausserhalb von GitHub. Das gilt auch für die Gruppeneinträge aus Pinnwand, Fotoalbum, Kosten, Terminen, Treffpunkt und persönlichen Packlisten. Auch die Push-Abonnements, die Lesebestätigungen und der private Versandschlüssel bleiben ausserhalb des Exports.
 
 ## Betriebshandbuch
 
-[Betriebshandbuch_biberstein-it.com.pdf](docs/Betriebshandbuch_biberstein-it.com.pdf) · Website-Version 14 · Stand 22. Dezember 2026
+[Betriebshandbuch_biberstein-it.com.pdf](docs/Betriebshandbuch_biberstein-it.com.pdf) · Website-Version 15 · Stand 23. Dezember 2026
 
 Das Handbuch beschreibt die Verwaltung von biberstein-it.com, die Sicherung der Davos-Gruppendaten und die Rehkitzrettung. Es enthält persönliche Angaben und ist für den internen Gebrauch bestimmt.

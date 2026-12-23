@@ -109,7 +109,7 @@ async function dvApi(req,env,name,url){
   const db=env.DB;
   if(name==='data'&&req.method==='GET'){
     const [rows,policy]=await Promise.all([dvRows(db),dvPolicy(db)]);
-    return dvJson({rows,permissions:policy.permissions});
+    return dvJson({rows,permissions:policy.permissions,chat:await dvChatData(req,env)});
   }
   if(name.startsWith('photo/')&&dvUUID.test(name.slice(6))&&['GET','HEAD'].includes(req.method)){
     const id=name.slice(6);
@@ -133,6 +133,7 @@ async function dvApi(req,env,name,url){
   }
   if(size>8192||!req.headers.get('Content-Type')?.startsWith('application/json'))return dvJson({error:'Ungültige Eingabe.'},400);
   const v=await req.json().catch(()=>null);
+  if(name==='chat')return dvChatAction(req,env,v);
   if(name==='remove')return dvRemove(env,v,false);
   if(name==='add'){
     const payload=dvEntry(v);
@@ -141,6 +142,7 @@ async function dvApi(req,env,name,url){
       if(v.kind==='spot')return dvSpot(db,payload);
       const count=await db.prepare("SELECT count(*) AS n FROM dv_entries WHERE kind IN ('expense','plan','note')").first();
       if(count.n>=650)return dvJson({error:'Die Liste ist voll. Entfernt zuerst alte Einträge.'},409);
+      if(v.kind==='note')return dvGroupNote(req,env,v,payload);
       return dvSave(db,v.kind,payload);
     }
   }
@@ -164,6 +166,7 @@ async function davos(req,env,url){
   if(route==='login'&&req.method==='POST')return dvSignIn(req,env);
   const cookie=dvCookie(req),token=cookie?await dvDigest(cookie):'';
   if(route==='logout'&&req.method==='POST'){
+    await dvForget(req,env.DB);
     if(token)await env.DB.prepare('DELETE FROM dv_sessions WHERE id=?').bind(token).run();
     return dvRedirect();
   }

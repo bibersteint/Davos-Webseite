@@ -113,3 +113,20 @@ footer{padding:26px 0 36px;color:var(--muted);justify-content:space-between;font
  #job{flex-wrap:wrap}#job>div{min-width:145px}
 }
 @media(max-width:365px){.rights label .ico,.snow span{display:none}.card{padding:15px}.rights select{width:100px}#apply{min-width:0;padding-inline:14px}}
+#pushAdmin{margin-top:20px}
+#pushAdmin h2,#pushAdmin h3{margin:0}
+#pushAdmin .dv-admin-header{flex-wrap:wrap;margin-bottom:6px}
+#pushPeople{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.dv-admin-person{padding:15px 17px;border:1px solid var(--line);border-radius:14px;min-width:0}
+.dv-admin-id,.dv-admin-id label,.dv-admin-device,.dv-admin-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.dv-admin-id{gap:8px 16px;margin-bottom:6px}
+.dv-admin-id h3{margin-right:auto!important}
+.dv-admin-id label{font-size:.93rem;min-height:36px;cursor:pointer;font-weight:570}
+.dv-admin-device{margin-top:10px;border-top:1px solid var(--line);padding:14px 0 3px;justify-content:space-between}
+.dv-admin-actions button{padding:.5rem .8rem;font-size:.92rem}
+.dv-admin-actions button[data-forget]{color:var(--red);background:#fff1ee}
+.dv-admin-actions button[disabled]{cursor:not-allowed}
+#pushSummary,#pushAdmin .hint{line-height:1.5;margin:0}
+#pushResult{margin-top:14px!important;display:block;padding:12px;border-radius:10px;background:var(--wash)}
+@media(max-width:900px){#pushPeople{grid-template-columns:1fr}}
+@media(max-width:460px){.dv-admin-id h3{width:100%}.dv-admin-person{padding:13px}.dv-admin-actions{width:100%}.dv-admin-actions button{flex:1}#pushSwitch{font-size:.91rem}}

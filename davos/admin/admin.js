@@ -28,11 +28,12 @@ function syncButtons(){
  $('#apply').disabled=locked||!changed;
  all('[data-dl]').forEach(b=>b.disabled=locked||(b.dataset.dl==='album'&&!rows('photo').length));
  all('#items button').forEach(b=>b.disabled=locked);
+ all('#pushAdmin button,#pushAdmin input').forEach(b=>b.disabled=locked||b.dataset.locked==='1');
 }
 function lock(value){busy=value;syncButtons()}
 function fail(e){
  if(e.name==='AbortError'){notice('Download abgebrochen.');return}
- if(e.status===401){invalid=true;state=null;$('#items').replaceChildren();$('#tabs').replaceChildren();$('#controls').replaceChildren();syncButtons()}
+ if(e.status===401){invalid=true;state=null;$('#pushPeople').replaceChildren();$('#items').replaceChildren();$('#tabs').replaceChildren();$('#controls').replaceChildren();syncButtons()}
  notice(e instanceof TypeError?'Verbindung unterbrochen. Bitte versuche es nochmals.':e.message,true);
 }
 async function request(path,body,signal,file=false){
@@ -125,8 +126,51 @@ function drawList(){
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;selected=b.dataset.tab;page=0;drawList()};
 $('#prev').onclick=()=>{if(page>0)page--;drawList()};
 $('#next').onclick=()=>{page++;drawList()};
+function renderPush(){
+ const c=state.chat;if(!c)return;
+ const enabled=c.configured&&c.enabled;
+ $('#pushSwitch').textContent=c.enabled?'Push pausieren':'Push einschalten';
+ $('#pushSwitch').setAttribute('aria-pressed',String(c.enabled));
+ const registered=c.devices.filter(d=>d.active&&c.people[d.person].receive).length;
+ $('#pushSummary').textContent=(!c.configured?'Push noch nicht verfügbar':enabled?'Aktiv':'Pausiert')+' · '+registered+' von '+c.devices.length+' Geräten für Push eingerichtet';
+ const toggle=(p,k,on,title)=>'<label><input type="checkbox" data-person="'+p+'" data-rule="'+k+'" '+(on?'checked':'')+' aria-label="'+names[p]+' · '+title+'">'+title+'</label>';
+ const date=n=>new Intl.DateTimeFormat('de-CH',{timeZone:'Europe/Zurich',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(n);
+ $('#pushPeople').innerHTML=c.people.map((p,i)=>{
+  const devices=c.devices.filter(d=>d.person===i);
+  return '<div class="dv-admin-person"><div class="dv-admin-id"><h3>'+names[i]+'</h3>'+toggle(i,'send',p.send,'Senden')+toggle(i,'receive',p.receive,'Empfangen')+'</div>'+
+  (devices.map(d=>'<div class="dv-admin-device"><div>'+icon('Smartphone')+' <b>'+esc(d.label)+'</b> · '+(d.active?(enabled&&p.receive?'Push aktiv':'Pausiert'):'Ohne Push')+'<div class="hint">Seit '+date(d.created)+' Uhr</div></div>'+
+  '<div class="dv-admin-actions"><button type="button" data-test="'+d.id+'" data-locked="'+(enabled&&p.receive&&d.active?'0':'1')+'">'+icon('Bell')+' Test</button><button type="button" data-forget="'+d.id+'">Entfernen</button></div></div>').join('')||'<p class="hint">Noch kein Gerät eingerichtet.</p>')+'</div>';
+ }).join('');
+}
+async function pushChange(action){
+ if(busy||!state)return;
+ const result=$('#pushResult');
+ result.hidden=false;result.className='hint';result.textContent='Bitte warten …';
+ lock(true);
+ try{
+  const r=await request('api/chat',action);
+  if(action.action==='test')result.textContent='Der Push-Dienst hat den Test angenommen. Prüfe die Mitteilung auf dem ausgewählten Gerät.';
+  else{state.chat=r;renderPush();result.textContent=action.action==='remove'?'Gerät entfernt. Eine erneute Einrichtung ist über die Glocke möglich.':'Einstellung gespeichert.'}
+ }catch(e){
+  if(e.status===401)fail(e);
+  result.className='error';result.textContent=e.message;
+  if(state){try{state.chat=(await request('api/state')).chat}catch{}renderPush()}
+ }finally{lock(false)}
+}
+$('#pushPeople').onchange=e=>{
+ const x=e.target;
+ if(x.dataset.rule)pushChange({action:'rule',person:+x.dataset.person,key:x.dataset.rule,enabled:x.checked});
+};
+$('#pushPeople').onclick=e=>{
+ const b=e.target.closest('button');if(!b||busy)return;
+ const id=b.dataset.test||b.dataset.forget,d=state.chat.devices.find(x=>x.id===id);if(!d)return;
+ const subject=names[d.person]+' ('+d.label+')';
+ if(b.dataset.test&&confirm('Eine Testnachricht an '+subject+' senden?'))pushChange({action:'test',id});
+ if(b.dataset.forget&&confirm('Gerät von '+subject+' entfernen? Die Pinnwand bleibt erhalten.'))pushChange({action:'remove',id});
+};
+$('#pushSwitch').onclick=()=>pushChange({action:'rule',person:-1,key:'send',enabled:!state.chat.enabled});
 function acceptUpdate(fresh,reset){
- state=fresh;renderStats();if(reset||!changed)renderRights();drawList();
+ state=fresh;renderPush();renderStats();if(reset||!changed)renderRights();drawList();
 }
 async function refresh(){
  if(busy||(changed&&!confirm('Ungespeicherte Löschrechte verwerfen und Daten neu laden?')))return;

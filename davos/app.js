@@ -255,11 +255,11 @@ function drawPack(){
  $('#progress').style.width=checked.length*100/pack.length+'%';
  $('#checks').innerHTML=pack.map((s,i)=>'<label><input type="checkbox" data-item="'+i+'" '+(checked.includes(i)?'checked':'')+'>'+s+'</label>').join('');
 }
+/* davos messages */
 function drawWall(){
  const notes=kind('note');
- $('#noteCount').hidden=notes.length===0;$('#noteCount').textContent=notes.length;
  $('#recentNote').textContent=notes[0]?names[notes[0].person]+' · '+notes[0].text:'Die erste Nachricht schreiben';
- $('#notes').innerHTML=notes.map(n=>'<div class="note"><div class="row"><div><b>'+names[n.person]+'</b><span class="hint">'+stamp(n.stamp)+' Uhr</span></div>'+erase(n,'Nachricht')+'</div><p>'+esc(n.text)+'</p></div>').join('')||empty('Noch keine Nachrichten. Wer schreibt zuerst?');
+ dvChat.draw(notes);
 }
 function drawBills(){
  const bills=kind('expense'),total=bills.reduce((sum,b)=>sum+b.cents,0),bal=[0,0,0,0];
@@ -301,10 +301,11 @@ async function sync(){
  const seq=++serial;
  try{
   const data=await api('data');if(seq!==serial)return;
-  if(!ready||JSON.stringify(rows)!==JSON.stringify(data.rows)||JSON.stringify(permissions)!==JSON.stringify(data.permissions)){
+  const changed=dvChat.update(data.chat);
+  if(changed||!ready||JSON.stringify(rows)!==JSON.stringify(data.rows)||JSON.stringify(permissions)!==JSON.stringify(data.permissions)){
     rows=data.rows;permissions=data.permissions||{};render();
   }
-  ready=true;$('#status').hidden=true;
+  ready=true;$('#status').hidden=true;dvChat.pending();
  }catch{
   if(seq!==serial)return;
   $('#status').hidden=false;$('#status').textContent='Die gemeinsamen Einträge konnten nicht aktualisiert werden. Bitte prüfe die Verbindung.';
@@ -372,7 +373,7 @@ function busy(form,on){
 popup.addEventListener('cancel',e=>{if(sending)e.preventDefault()});
 document.addEventListener('submit',async e=>{
  const f=e.target;
- if(!['note','editor'].includes(f.id))return;
+ if(f.id!=='editor')return;
  e.preventDefault();
  if(sending)return;
  const data=new FormData(f),type=f.dataset.kind||'note',submit=f.querySelector('button:not([type="button"])'),before=submit.innerHTML,error=f.querySelector('.error');
@@ -401,10 +402,9 @@ document.addEventListener('submit',async e=>{
     if(!value.people.length)throw Error('Wähle mindestens eine Person.');
    }
    await api('add',value);
-   if(type==='note')f.elements.text.value='';
   }
   if(popup.open)popup.close();
-  toast(type==='remove'?'Gelöscht':type==='note'?'Nachricht geteilt':type==='upload'?'Fotos hinzugefügt':'Gespeichert');
+  toast(type==='remove'?'Gelöscht':type==='upload'?'Fotos hinzugefügt':'Gespeichert');
  }catch(err){
   const msg=(done?done+' Fotos gespeichert. ':'')+(err instanceof TypeError?'Keine Verbindung. Versuche es erneut.':err.message);
   if(error){error.textContent=msg;error.hidden=false}else toast(msg);

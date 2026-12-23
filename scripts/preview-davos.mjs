@@ -16,6 +16,15 @@ const env={
  PRIVATE_PAGE_PASSWORD:randomBytes(10).toString('hex'),
  DAVOS_MEDIA_KEY:randomBytes(32).toString('base64')
 };
+// Preview uses an ephemeral key, dummy credentials and never dispatches to real phones.
+const testKey=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+env.DAVOS_VAPID_PUBLIC=Buffer.from(await crypto.subtle.exportKey('raw',testKey.publicKey)).toString('base64url');
+env.DAVOS_VAPID_PRIVATE=(await crypto.subtle.exportKey('jwk',testKey.privateKey)).d;
+const originalFetch=globalThis.fetch;
+globalThis.fetch=(input,init)=>{
+ if(init?.headers?.authorization?.startsWith('vapid '))return Promise.resolve(new Response(null,{status:503}));
+ return originalFetch(input,init);
+};
 const server=http.createServer(async (req,res)=>{
  try{
   if (req.headers.host!==host+':'+port) {res.writeHead(400).end();return}

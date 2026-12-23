@@ -17,3 +17,15 @@
  if(reveal)reveal.onclick=()=>{const el=$('#password'),hidden=el.type==='password';el.type=hidden?'text':'password';reveal.innerHTML=svg(hidden?'EyeOff':'Eye');reveal.setAttribute('aria-label',hidden?'Passwort ausblenden':'Passwort anzeigen')};
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 })();
+// Keep only the target ID in this tab if a tap first leads to the login form.
+(()=>{
+ const id=new URL(location.href).searchParams.get('nachricht');
+ if(id&&/^[0-9a-f-]{36}$/.test(id)){
+  try{sessionStorage.setItem('dv26:pending',id)}catch{}
+ }
+ if(!document.getElementById('notes'))navigator.serviceWorker?.addEventListener('message',e=>{
+  if(e.data?.type==='dv-open'&&/^[0-9a-f-]{36}$/.test(e.data.id)){
+   try{sessionStorage.setItem('dv26:pending',e.data.id)}catch{}
+  }
+ });
+})();

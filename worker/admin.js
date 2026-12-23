@@ -76,7 +76,7 @@ async function dvSummary(env){
   const media=Object.entries(DV.vault).map(([file,x])=>({file,bytes:x.size}));
   for(const [file,encoded] of [['hotel.jpg',DV.hotelPhoto],['panorama.webp',DV.public['panorama.webp'].b64]])
     media.push({file,bytes:Math.floor(encoded.length*3/4)-(encoded.endsWith('==')?2:encoded.endsWith('=')?1:0)});
-  return dvJson({rows,policy,media,bytes,storageOK,created:Date.now()});
+  return dvJson({rows,policy,media,bytes,storageOK,created:Date.now(),chat:await dvChatAdmin(env)});
 }
 async function dvAdmin(req,env,url){
   const route=url.pathname.slice(dvAdminPath.length);
@@ -105,6 +105,7 @@ async function dvAdmin(req,env,url){
   if(!req.headers.get('Content-Type')?.startsWith('application/json')||Number(req.headers.get('Content-Length'))>4096)
     return dvJson({error:'Ungültige Eingabe.'},400);
   const data=await req.json().catch(()=>null);
+  if(route==='api/chat')return dvManageChat(env,data);
   if(route==='api/rights')return dvSetPolicy(env.DB,data);
   if(route==='api/remove')return dvRemove(env,data,true);
   if(route==='api/spot'&&data?.kind==='spot'&&Number.isSafeInteger(data.stamp)&&dvEntry(data))

@@ -9,6 +9,7 @@
   <a href="#reise" class="logo"><img src="/davos/icon.svg" width="42" height="42" alt="">Davos <span>2026</span></a>
   <div class="tools">
     <button class="matrix-toggle" type="button" id="matrix" aria-pressed="false"><i data-icon="CodeXml"></i> <span>Spezieller Hintergrund für Christian</span><b aria-hidden="true"></b></button>
+    <button type="button" class="plain" id="dvBell" aria-label="Nachrichten und Push" title="Nachrichten und Push"><i data-icon="Bell"></i><span id="dvUnread" hidden></span></button>
     <button class="plain" id="install" aria-label="App installieren"><i data-icon="Smartphone"></i><span>App installieren</span></button>
     <button class="sos" data-pop="notfall"><i data-icon="HeartPulse"></i> Notfall</button>
     <form method="post" action="/davos/logout"><button aria-label="Von Davos abmelden" title="Abmelden" class="plain"><i data-icon="LogOut"></i></button></form>
@@ -154,12 +155,29 @@
       <article class="card"><div class="row title"><h2>Wer zahlt wem?</h2><i data-icon="HandCoins"></i></div><div id="settle"></div><h3 class="divider">Saldo pro Person</h3><div id="balances"></div><p class="hint">Plus bedeutet Guthaben. Geteilt wird unter den markierten Personen, auf den Rappen genau.</p></article>
     </section>
     <section data-page="wand" hidden class="layout">
-      <article class="card"><div class="row title"><h2>Unsere Pinnwand</h2><button class="soft" id="sync" aria-label="Pinnwand aktualisieren"><i data-icon="RefreshCw"></i></button></div><div id="notes"></div></article>
-      <article class="card"><h2>Neue Nachricht</h2><form id="note" class="form"><label>Von<select class="person" name="person"></select></label><label>Nachricht<textarea name="text" placeholder="Wer kommt mit aufs Jakobshorn?" maxlength="600" required></textarea></label><button class="primary"><i data-icon="Send"></i>Auf der Pinnwand teilen</button></form></article>
+      <article class="card dv-feed">
+        <div class="row title"><h2>Unsere Pinnwand</h2><button class="soft" id="sync" aria-label="Pinnwand aktualisieren"><i data-icon="RefreshCw"></i></button></div>
+        <div id="dvBanner" class="dv-banner"><div><strong id="dvStatus">Nachrichten</strong><span class="hint" id="dvInfo">Verbinde mit der Gruppe …</span></div><button id="dvSettings" class="soft" aria-label="Push einrichten"><i data-icon="Bell"></i> Push</button></div>
+        <div id="notes"></div>
+      </article>
+      <article class="card dv-compose">
+        <div class="row title"><h2>Neue Nachricht</h2><i data-icon="MessageSquareText"></i></div>
+        <form id="note" class="form">
+          <label id="dvWho">Von<select name="person" required id="dvAuthor"></select></label>
+          <p id="dvAuthorHint" class="hint">Dein Name gilt auf diesem Gerät auch für Lesebestätigungen.</p>
+          <div><h3 class="dv-small">Schnellnachrichten</h3><div id="dvQuick"></div></div>
+          <label>Nachricht<textarea name="text" placeholder="Wer kommt mit aufs Jakobshorn?" maxlength="600" required></textarea></label>
+          <div class="dv-send">          <button type="submit" id="dvPost"><i data-icon="Send"></i> Auf der Pinnwand teilen</button>
+          <button class="primary" type="submit" id="dvSend"><i data-icon="Bell"></i> An alle als Push senden</button></div>
+          <p id="dvReason" class="hint"></p>
+          <p class="error" role="alert" hidden></p><p class="hint" role="status" id="dvSent" hidden></p>
+        </form>
+      </article>
     </section>
   </main>
-  <footer><span>Davos 2026 · Biberstein IT</span><button class="plain" data-pop="notfall">Notfall</button><form method="post" action="/davos/logout"><button class="plain"><i data-icon="LogOut"></i>Abmelden</button></form></footer>
+  <footer><span>Davos 2026 · Biberstein IT</span><a class="dv-admin-link" href="/privat/davos/">Davos verwalten</a><button class="plain" data-pop="notfall">Notfall</button><form method="post" action="/davos/logout"><button class="plain"><i data-icon="LogOut"></i>Abmelden</button></form></footer>
 </div>
+<dialog id="dvBox" aria-labelledby="dvTitle"><div class="row"><h2 id="dvTitle">Nachrichten</h2><button type="button" class="round" data-close aria-label="Schliessen"><i data-icon="X"></i></button></div><div id="dvBody"></div><p hidden role="alert" class="error" id="dvError"></p></dialog>
 <!--install-->
 <dialog id="notfall">
   <div class="row"><h2>Notfall in Davos</h2><button class="round" data-close aria-label="Schliessen"><i data-icon="X"></i></button></div>
