@@ -78,20 +78,30 @@ Im Fanzelt beim Eisstadion gibt es laut Reiseseite eine Grossleinwand. Für Änd
 - [ ] Kleider für den Abend
 - [ ] Badehosen
 
+## Wo seid ihr?
+
+Öffne [Vor Ort](https://biberstein-it.com/davos/#ort) und wähle «Wo seid ihr?». Die Karte zeigt die freigegebenen Punkte, das Alter der Messung, ihre Genauigkeit und bei eigener Ortung die Luftlinie. Graue Punkte sind älter als zwei Minuten. Die Namen stammen aus der Geräteauswahl unter der Glocke.
+
+- Mit «Standort teilen» wählst du 30 Minuten, zwei Stunden oder heute bis 17 Uhr in Davos. Die App aktualisiert deinen Standort, solange sie sichtbar ist. Bei gesperrtem Handy bleibt der letzte Punkt bis zum Ablauf sichtbar.
+- «Nur für mich orten» zeigt dir einmal deinen eigenen Punkt, ohne ihn an die Gruppe zu senden.
+- «Hier bin ich!» teilt nach Bestätigung einen Punkt für 30 Minuten mit Gruppen-Push. Der Text bleibt auf der Pinnwand. Öffne die Nachricht und tippe auf «Auf Karte zeigen».
+- «Teilen beenden» entfernt den Live- und den Einzelpunkt des aktuellen Geräts. Alle mit Davos-Zugang können aktive Freigaben sehen.
+- Mit «Treffpunkt setzen» wählst du einen Ort und bei Bedarf eine Zeit für die Gruppe. Der Treffpunkt bleibt im Reiseplan und unterliegt den bisherigen Löschrechten.
+
 ## Gruppen-Push und Pinnwand
 
 Öffne die [Davos-App](https://biberstein-it.com/davos/). Wähle über die Glocke deinen Namen und tippe auf «Gerät einrichten». Mit «Push aktivieren» erlaubst du Benachrichtigungen. Auf dem iPhone öffnest du zuerst die App über das Gondel-Symbol auf dem Home-Bildschirm.
 
-Auf der [Pinnwand](https://biberstein-it.com/davos/#wand) stehen sechs bearbeitbare Schnellnachrichten bereit. «Auf der Pinnwand teilen» veröffentlicht den Text still. «An alle als Push senden» benachrichtigt zusätzlich die anderen Teilnehmer mit aktivem Push. Öffnest du eine Nachricht, kann die Gruppe deinen Lesestatus sehen. Der kleine Link «Davos verwalten» in der Fusszeile führt zum geschützten Adminbereich.
+Auf der [Pinnwand](https://biberstein-it.com/davos/#wand) stehen sechs bearbeitbare Schnellnachrichten bereit. «Nur auf der Pinnwand teilen» veröffentlicht den Text still. «An alle als Push senden» benachrichtigt alle anderen Geräte mit aktivem Empfang, auch dein Handy, wenn du vom PC aus mit demselben Namen schreibst. Mit «Auch an dieses Gerät senden» erhältst du die Nachricht zusätzlich auf dem Gerät, von dem du sendest. Öffnest du eine Nachricht, kann die Gruppe deinen Lesestatus sehen. Der kleine Link «Davos verwalten» in der Fusszeile führt zum geschützten Adminbereich.
 
 ## Was ist in diesem Export enthalten?
 
-Stand vom 23. Dezember 2026, basierend auf Website-Version 15. Dieses private Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
+Stand vom 23. Dezember 2026, basierend auf Website-Version 16. Dieses private Repository enthält die festen Reiseinfos und den separat lauffähigen Davos-Quellcode. Die Live-Seite bleibt unabhängig. Für spätere Änderungen braucht es einen neuen Export.
 
-Persönliche Telefonnummern, Nachnamen der Mitreisenden, Passwörter, Sitzungsschlüssel, Porträts und der Film bleiben ausserhalb von GitHub. Das gilt auch für die Gruppeneinträge aus Pinnwand, Fotoalbum, Kosten, Terminen, Treffpunkt und persönlichen Packlisten. Auch die Push-Abonnements, die Lesebestätigungen und der private Versandschlüssel bleiben ausserhalb des Exports.
+Persönliche Telefonnummern, Nachnamen der Mitreisenden, Passwörter, Sitzungsschlüssel, Porträts und der Film bleiben ausserhalb von GitHub. Das gilt auch für die Gruppeneinträge aus Pinnwand, Fotoalbum, Kosten, Terminen, Treffpunkt und persönlichen Packlisten. Auch die Standortfreigaben, die Push-Abonnements, die Lesebestätigungen und der private Versandschlüssel bleiben ausserhalb des Exports.
 
 ## Betriebshandbuch
 
-[Betriebshandbuch_biberstein-it.com.pdf](docs/Betriebshandbuch_biberstein-it.com.pdf) · Website-Version 15 · Stand 23. Dezember 2026
+[Betriebshandbuch_biberstein-it.com.pdf](docs/Betriebshandbuch_biberstein-it.com.pdf) · Website-Version 16 · Stand 23. Dezember 2026
 
 Das Handbuch beschreibt die Verwaltung von biberstein-it.com, die Sicherung der Davos-Gruppendaten und die Rehkitzrettung. Es enthält persönliche Angaben und ist für den internen Gebrauch bestimmt.

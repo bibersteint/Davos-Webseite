@@ -1,0 +1,27 @@
+<section id="geo-tools" hidden aria-label="Standort teilen">
+  <div class="geo-actions">
+    <button class="primary" type="button" id="geo-start"><i data-icon="Navigation"></i>Standort teilen</button>
+    <button type="button" id="geo-end" hidden>Teilen beenden</button>
+    <button type="button" id="geo-here"><i data-icon="Pin"></i>Hier bin ich!</button>
+    <button type="button" id="geo-local"><i data-icon="Compass"></i>Nur für mich orten</button>
+    <button type="button" id="geo-pick"><i data-icon="MapPin"></i>Treffpunkt setzen</button>
+  </div>
+  <p id="geo-status" class="hint" role="status"></p>
+  <p id="geo-issue" role="alert" class="error" hidden></p>
+  <div id="geo-select" hidden>
+    <b>Tippe auf den Treffpunkt in der Karte.</b>
+    <button id="geo-centre" type="button">Kartenmitte nehmen</button>
+    <button id="geo-cancel" class="plain" type="button">Abbrechen</button>
+  </div>
+  <details>
+    <summary>Standort, Datenschutz und Teilen bei gesperrtem Handy</summary>
+    <p>Nur wer im Davos-Bereich angemeldet ist, sieht die freigegebenen Punkte. Eure Namen wählt ihr selbst unter der Glocke. Die App speichert je Name nur die letzte Position und einen optionalen Einzelpunkt. «Teilen beenden» entfernt beide Punkte dieses Geräts. Die Kartenbilder lädt dein Browser für den angezeigten Ausschnitt von swisstopo. Grau bedeutet, dass die letzte Messung über zwei Minuten alt ist. Entfernungen sind Luftlinien.</p>
+    <p>Live-Updates laufen bei sichtbarer App. Beim Sperren pausieren sie. Beim Schliessen bleibt die letzte Position bis zum Ablauf oder bis «Teilen beenden» sichtbar. Nach einem Neustart kannst du die Freigabe erneut starten.</p>
+    <p>Für längeres Teilen im Hintergrund kannst du separat die Google-Maps-App verwenden. Öffne das Profilbild, wähle «Standortfreigabe», dann «Neue Freigabe», eine Dauer und die gewünschten Kontakte. Das beendest du ebenfalls in Google Maps. Die Davos-Karte übernimmt keine Google-Freigaben.</p>
+    <p><a href="https://www.google.com/maps/" rel="noopener noreferrer" target="_blank">Google Maps öffnen</a> · <a href="https://support.google.com/maps/answer/7326816?hl=de" target="_blank" rel="noopener noreferrer">Anleitung</a></p>
+  </details>
+</section>
+<dialog id="geo-dialog" aria-labelledby="geo-title">
+  <div class="row title"><h2 id="geo-title"></h2><button type="button" class="plain" aria-label="Schliessen" data-close><i data-icon="X"></i></button></div>
+  <form id="geo-form" class="form"><div id="geo-fields"></div><p class="error" role="alert" hidden></p><button type="submit" class="primary"></button></form>
+</dialog>

@@ -36,10 +36,13 @@ const mountains=await load('wish/panorama.svg');
 const wish=(await load('wish/weather.html')).replace('<!--mountains-->',()=>mountains);
 dv.home=dv.home.replace('<!--wish-weather-->',()=>wish);
 dv.css+='\n'+await load('wish/weather.css');
-const mapPanel=await load('map/panel.html');
+const groupMap=await load('map/group.html');
+const mapPanel=(await load('map/panel.html')).replace('<!--group-->',()=>groupMap);
+const groupCode=await load('map/group.js');
+dv.app=dv.app.replace('/* group map */',()=>groupCode);
 dv.home=dv.home.replace('<!--town-map-->',()=>mapPanel);
 dv.app+='\n'+await load('map/map.js');
-dv.css+='\n'+await load('map/leaflet/leaflet.css')+'\n'+await load('map/map.css');
+dv.css+='\n'+await load('map/leaflet/leaflet.css')+'\n'+await load('map/map.css')+'\n'+await load('map/group.css');
 // Only the locally hosted Leaflet library is public. The map, places and
 // all itinerary links stay in the authenticated page and application code.
 const leaflet='/*!\n'+await load('map/leaflet/LICENSE')+'\n*/\n'+(await load('map/leaflet/leaflet.js')).split('//# sourceMappingURL')[0];
@@ -59,7 +62,7 @@ const adminIcons=await load('icons.json');
 dv.admin={page:await load('admin/index.html'),css:await load('admin/admin.css'),
   'admin.js':(await load('admin/admin.js')).replace('__ICONS__',()=>adminIcons),
   'archive.js':await load('admin/archive.js')};
-const server=(await Promise.all(['davos.js','admin.js','lib/webpush.js','push.js'].map(f=>readFile(path.join(root,'worker',f),'utf8')))).join('\n');
+const server=(await Promise.all(['davos.js','admin.js','lib/webpush.js','push.js','positions.js'].map(f=>readFile(path.join(root,'worker',f),'utf8')))).join('\n');
 // Portraits and video stay private. A separate, local media file is optional.
 try {
   dv.vault=JSON.parse(await load('vault.json'));

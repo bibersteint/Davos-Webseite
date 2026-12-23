@@ -12,7 +12,7 @@
    ['Bahnhof Davos Dorf','Rhätische Bahn · Davos Dorf','TrainFront',46.809555,9.841829,'right']
  ].map(([name,address,symbol,lat,lng,side])=>({name,address,symbol,position:[lat,lng],side}));
  const list=$('#town-list'),choice=$('#town-choice'),canvas=$('#town-map'),error=$('#town-error');
- let map,tiles,loading=false,selected=0,overview=true;
+ let map,tiles,loading=false,selected=0,overview=true,people=false;
  const markers=[],buttons=[];
  function directions(place,walk){
    const url=new URL('https://www.google.com/maps/dir/');
@@ -56,7 +56,7 @@
  function redraw(){
    if(!map||!canvas.clientWidth)return;
    map.invalidateSize({pan:false,animate:false});
-   if(overview)showAll();
+   if(overview&&!people)showAll();
  }
  places.forEach((place,i)=>{
    choice.add(new Option(place.name,String(i)));
@@ -67,7 +67,7 @@
    buttons.push(b);list.append(b);
  });
  choice.onchange=()=>select(Number(choice.value));
- $('#town-reset').onclick=()=>{overview=true;showAll()};
+ $('#town-reset').onclick=()=>{if(!people)showAll();else window.dispatchEvent(new Event('dv-fit'))};
  select(0,false);
  function mount(){
    loading=false;
@@ -75,8 +75,8 @@
    const L=window.L,showOverview=overview;
    if(!L){error.hidden=false;return}
    map=L.map(canvas,{zoomControl:false,attributionControl:false,scrollWheelZoom:false,
-     minZoom:13,maxZoom:18,zoomSnap:.25,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,
-     maxBounds:[[46.72,9.70],[46.89,9.98]],maxBoundsViscosity:1});
+     minZoom:4,maxZoom:18,zoomSnap:.25,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,
+     worldCopyJump:true});
    L.control.zoom({zoomInTitle:'Vergrössern',zoomOutTitle:'Verkleinern'}).addTo(map);
    showAll();
    tiles=L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg',
@@ -100,6 +100,13 @@
    select(selected,!showOverview);
    map.on('dragstart zoomstart',()=>{overview=false});
    if(window.ResizeObserver)new ResizeObserver(redraw).observe(canvas);
+   function mode(active){
+     people=active;
+     markers.forEach(m=>active?m.remove():m.addTo(map));
+     overview=false;redraw();
+     if(!active){showAll();select(selected,false)}
+   }
+   window.dispatchEvent(new CustomEvent('dv-map-ready',{detail:{map,L,mode,showAll}}));
  }
  function open(){
    if(location.hash!=='#ort')return;

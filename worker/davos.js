@@ -45,6 +45,7 @@ async function dvSignIn(req,env){
   await db.batch([
     db.prepare('DELETE FROM dv_attempts WHERE id=? OR expires<=?').bind(address,now),
     db.prepare('DELETE FROM dv_sessions WHERE expires<=?').bind(now),
+    db.prepare('DELETE FROM dv_positions WHERE expires<=?').bind(now),
     db.prepare('INSERT INTO dv_sessions (id,expires) VALUES (?,?)').bind(await dvDigest(token),now+604800000)
   ]);
   return dvRedirect(token);
@@ -96,7 +97,10 @@ function dvEntry(v){
   const text=dvText(v.text, v.kind==='note'?600:100);
   if(v.kind==='note'&&text&&dvPeople(v.person))return {text,person:v.person};
   if(v.kind==='plan'&&text&&[26,27,28].includes(v.day)&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v.time))return {text,day:v.day,time:v.time,place:dvText(v.place,130)};
-  if(v.kind==='spot'&&text)return {text,when:dvText(v.when,70)};
+  if(v.kind==='spot'&&text){
+    if(v.point!=null&&!dvValidPoint(v.point))return null;
+    return {text,when:dvText(v.when,70),...(v.point?{point:{lat:+v.point.lat.toFixed(5),lng:+v.point.lng.toFixed(5)}}:{})};
+  }
   if(v.kind==='expense'&&text&&dvPeople(v.person)&&Number.isInteger(v.cents)&&v.cents>0&&v.cents<=9999999&&Array.isArray(v.people)&&v.people.length>=1&&v.people.length<=4&&v.people.every(dvPeople)&&new Set(v.people).size===v.people.length)return {text,person:v.person,people:v.people,cents:v.cents};
   if(v.kind==='check'&&dvPeople(v.person)&&Number.isInteger(v.item)&&v.item>=0&&v.item<32&&typeof v.on==='boolean')return {person:v.person,item:v.item,on:v.on};
   return null;
@@ -107,6 +111,7 @@ async function dvSave(db,kind,payload,id=crypto.randomUUID()){
 }
 async function dvApi(req,env,name,url){
   const db=env.DB;
+  if(name==='positions'&&req.method==='GET')return dvPositions(req,env,'list');
   if(name==='data'&&req.method==='GET'){
     const [rows,policy]=await Promise.all([dvRows(db),dvPolicy(db)]);
     return dvJson({rows,permissions:policy.permissions,chat:await dvChatData(req,env)});
@@ -133,6 +138,7 @@ async function dvApi(req,env,name,url){
   }
   if(size>8192||!req.headers.get('Content-Type')?.startsWith('application/json'))return dvJson({error:'Ungültige Eingabe.'},400);
   const v=await req.json().catch(()=>null);
+  if(name==='positions'&&v&&typeof v.action==='string'&&v.action!=='list')return dvPositions(req,env,v.action,v);
   if(name==='chat')return dvChatAction(req,env,v);
   if(name==='remove')return dvRemove(env,v,false);
   if(name==='add'){

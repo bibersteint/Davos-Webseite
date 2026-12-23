@@ -30,10 +30,13 @@ async function dvChatData(req,env){
  const db=env.DB;
  const [device,rules,reads]=await Promise.all([dvDevice(req,db),dvRules(db),
   db.prepare('SELECT entry,person FROM dv_note_reads ORDER BY entry,person').all()]);
+ const other=await db.prepare(`SELECT count(*) AS n FROM dv_devices d LEFT JOIN dv_push_rules r ON d.person=r.person
+  WHERE d.id<>? AND d.expires>? AND d.subscription IS NOT NULL AND COALESCE(r.receiving,1)=1`).bind(device?.id||'',Date.now()).first();
+ const sharing=device?await db.prepare('SELECT MAX(expires) AS until FROM dv_positions WHERE device=? AND expires>?').bind(device.id,Date.now()).first():null;
  const seen={};
  for(const {entry,person} of reads.results)(seen[entry]??=[]).push(person);
- return {publicKey:dvPushKey(env),enabled:rules.enabled,device:device?{
-  person:device.person,label:device.label,preview:!!device.preview,active:!!device.active,...rules.people[device.person]
+ return {others:other.n,publicKey:dvPushKey(env),enabled:rules.enabled,device:device?{
+  sharing:sharing?.until||0,person:device.person,label:device.label,preview:!!device.preview,active:!!device.active,...rules.people[device.person]
  }:null,seen};
 }
 async function dvChatAdmin(env){
@@ -145,7 +148,7 @@ async function dvChatAction(req,env,v){
  }else return dvPushError('Bitte prüfe deine Eingabe.');
  return dvJson({ok:true});
 }
-async function dvGroupNote(req,env,v,payload){
+async function dvGroupNote(req,env,v,payload,fix=null){
  const db=env.DB,device=await dvDevice(req,db);
  if(device&&device.person!==payload.person)return dvPushError('Der Name auf diesem Gerät hat sich geändert. Bitte aktualisieren.',409);
  if(!v.push)return dvSave(db,'note',payload);
@@ -157,11 +160,18 @@ async function dvGroupNote(req,env,v,payload){
  const result=await db.prepare("INSERT OR IGNORE INTO dv_entries(id,kind,payload,stamp) VALUES(?,'note',?,?) RETURNING id")
    .bind(id,JSON.stringify({...payload,push:true}),Date.now()).first();
  if(!result)return dvJson({ok:true,id,repeat:true});
+ if(fix){
+  try{await dvAttachPin(db,device,id,fix)}
+  catch{
+   await db.prepare("DELETE FROM dv_entries WHERE id=? AND kind='note'").bind(id).run();
+   return dvPushError('Punkt konnte nicht geteilt werden. Bitte aktualisiere die Karte.',409);
+  }
+ }
  // One failure never rolls back an already published note or retries a broadcast.
  try{
   const {results}=await db.prepare(`SELECT d.id,d.person,d.preview,d.subscription,d.endpoint FROM dv_devices d
    LEFT JOIN dv_push_rules r ON d.person=r.person
-   WHERE d.expires>? AND d.person<>? AND d.subscription IS NOT NULL AND COALESCE(r.receiving,1)=1`).bind(Date.now(),device.person).all();
+   WHERE d.expires>? AND d.id<>? AND d.subscription IS NOT NULL AND COALESCE(r.receiving,1)=1`).bind(Date.now(),v.self===true?'':device.id).all();
   const delivered=await Promise.all(results.map(r=>dvDispatch(env,r,{...payload,id})));
   return dvJson({ok:true,id,targets:results.length,accepted:delivered.filter(Boolean).length});
  }catch{return dvJson({ok:true,id,uncertain:true})}

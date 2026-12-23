@@ -35,6 +35,7 @@
   </nav>
   <noscript><p>Bitte aktiviere JavaScript, um die Reise zu öffnen.</p></noscript>
   <div id="status" hidden role="status"></div>
+  <div id="geo-banner" hidden><button id="geo-jump" class="plain"><i data-icon="Navigation"></i><span></span></button><button id="geo-stop" type="button">Teilen beenden</button></div>
   <main id="main">
     <section data-page="reise" class="layout">
       <div class="stack">
@@ -66,7 +67,7 @@
             <p>Wellness im Haus mit Sauna, Erlebnisdusche und Ruheraum.</p>
             <p>Parkplatz CHF 20 pro Nacht, je nach Verfügbarkeit.</p>
           </div>
-          <div id="meeting"></div>
+          <div><div id="meeting"></div><button id="geo-shortcut" class="soft" type="button"><i data-icon="Users"></i>Wo seid ihr?</button></div>
         </article>
         <article class="card pack"><div class="row title"><h2>Packliste</h2><span id="packcount"></span></div>
           <label class="identity">Für wen?<select id="packperson" class="person"></select></label>
@@ -167,7 +168,8 @@
           <p id="dvAuthorHint" class="hint">Dein Name gilt auf diesem Gerät auch für Lesebestätigungen.</p>
           <div><h3 class="dv-small">Schnellnachrichten</h3><div id="dvQuick"></div></div>
           <label>Nachricht<textarea name="text" placeholder="Wer kommt mit aufs Jakobshorn?" maxlength="600" required></textarea></label>
-          <div class="dv-send">          <button type="submit" id="dvPost"><i data-icon="Send"></i> Auf der Pinnwand teilen</button>
+          <label class="dv-choice" id="dvSelfRow" hidden><input type="checkbox" id="dvSelf">Auch an dieses Gerät senden</label>
+          <div class="dv-send">          <button type="submit" id="dvPost"><i data-icon="Send"></i> Nur auf der Pinnwand teilen</button>
           <button class="primary" type="submit" id="dvSend"><i data-icon="Bell"></i> An alle als Push senden</button></div>
           <p id="dvReason" class="hint"></p>
           <p class="error" role="alert" hidden></p><p class="hint" role="status" id="dvSent" hidden></p>

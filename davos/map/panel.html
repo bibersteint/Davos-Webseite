@@ -3,12 +3,22 @@
     <h2 id="town-title">Davos-Karte</h2>
     <button type="button" class="soft" id="town-reset"><i data-icon="Expand"></i>Alle Orte</button>
   </div>
+  <div id="geo-menu" role="group" aria-label="Kartenansicht">
+    <button id="geo-places" type="button" aria-pressed="true"><i data-icon="MapPinned"></i>Orte</button>
+    <button id="geo-people" type="button" aria-pressed="false"><i data-icon="Users"></i>Wo seid ihr?</button>
+  </div>
+  <!--group-->
   <div class="town-layout">
     <div class="town-picker">
       <label for="town-choice">Ziel wählen</label>
       <select id="town-choice"></select>
       <div id="town-list" role="group" aria-label="Orte auf der Karte"></div>
     </div>
+    <section id="geo-roster" hidden aria-label="Standorte der Gruppe">
+      <div class="row"><h3>Wir vier</h3><button id="geo-refresh" class="soft" aria-label="Karte aktualisieren"><i data-icon="RefreshCw"></i></button></div>
+      <div id="geo-list"></div>
+      <div id="geo-meet"></div>
+    </section>
     <div class="town-frame">
       <div id="town-map" role="region" aria-label="Davos mit Hotel, Bahnhöfen, Talstationen und Eisstadion"></div>
       <div class="town-attribution"><a href="https://www.swisstopo.admin.ch/" target="_blank" rel="noopener noreferrer">© swisstopo</a> · <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a></div>

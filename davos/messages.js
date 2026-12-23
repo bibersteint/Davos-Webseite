@@ -47,7 +47,13 @@ const dvChat=(()=>{
   who.disabled=!!d;
   $('#dvAuthorHint').textContent=d?'Auf diesem Gerät schreibst du als '+names[d.person]+'.':'Deine Auswahl gilt auf diesem Gerät auch für Lesebestätigungen.';
   $('#dvSend').disabled=sending||!canSend();
-  $('#dvReason').textContent=!canSend()?'Push ist pausiert. Die Pinnwand bleibt verfügbar.':'Push speichert den Beitrag und benachrichtigt alle anderen mit aktiviertem Empfang.';
+  const self=canSend()&&canReceive()&&d?.active;
+  $('#dvSelfRow').hidden=!self;$('#dvSelf').disabled=sending;
+  if(!self)$('#dvSelf').checked=false;
+  const count=(state.others||0)+Number($('#dvSelf').checked);
+  $('#dvReason').textContent=!canSend()?'Push ist pausiert. Die Pinnwand bleibt verfügbar.':count?
+    'Push an '+count+(count===1?' Gerät':' Geräte')+' mit aktivem Empfang, auch bei gleichem Namen. Der Beitrag erscheint auf der Pinnwand.':
+    'Kein weiteres Gerät empfängt Push.'+(self?' Für einen Test kannst du dieses Gerät einschliessen.':'');
   $('#dvStatus').textContent=d?names[d.person]+' · '+(!canReceive()?'Push pausiert':activePush()?'Push aktiv':'Push aus'):'Deine Nachrichten';
   $('#dvInfo').textContent=d?'Beim Öffnen einer Nachricht sehen die anderen, dass du sie gelesen hast.':'Wähle über die Glocke deinen Namen für Push und Lesebestätigungen.';
  }
@@ -70,7 +76,7 @@ const dvChat=(()=>{
   if(d&&open.length&&!focusOptions)html+='<div class="dv-inbox"><strong>'+open.length+' ungelesen</strong>'+open.slice(0,3).map(noteBtn).join('')+'</div>';
   html+='<div class="dv-options">'+(msg?'<p role="status" class="dv-detail">'+esc(msg)+'</p>':'');
   if(!d){
-   html+='<p>Wer nutzt dieses Gerät? Der Name gilt für Nachrichten und Lesebestätigungen. Du kannst ihn durch Abmelden des Geräts wechseln.</p>'+
+   html+='<p>Wer nutzt dieses Gerät? Der Name gilt für Nachrichten, Karte und Lesebestätigungen. Du kannst ihn durch Abmelden des Geräts wechseln.</p>'+
    '<label>Dein Name<select id="dvProfile">'+options()+'</select></label>'+button('join','Gerät einrichten','primary')+
    '<p class="hint">Öffnest du eine Nachricht, sieht die Gruppe deinen Lesestatus. Push erlaubst du im nächsten Schritt.</p>';
   }else{
@@ -92,7 +98,7 @@ const dvChat=(()=>{
  function receipt(n){
   const seen=readers(n);
   return '<div class="dv-options"><div class="dv-item">'+avatar(n.person)+'<div><strong>'+names[n.person]+'</strong><span class="hint">'+stamp(n.stamp)+' Uhr · '+(n.push?'Gruppen-Push':'Pinnwand')+'</span></div></div>'+
-  '<p class="dv-detail">'+esc(n.text)+'</p><h3 class="dv-small">Lesestatus</h3><div>'+names.map((name,i)=>
+  '<p class="dv-detail">'+esc(n.text)+'</p>'+(n.here?button('pin',icon('MapPin')+' Auf Karte zeigen','primary'):'')+'<h3 class="dv-small">Lesestatus</h3><div>'+names.map((name,i)=>
    '<div class="dv-receipt">'+avatar(i)+'<b>'+name+'</b><span class="hint'+(seen.includes(i)?' read':'')+'">'+(i===n.person?'Absender':seen.includes(i)?icon('CheckCheck')+' Gelesen':'Noch nicht geöffnet')+'</span></div>').join('')+'</div>'+
    (!state.device?button('settings','Name für Lesestatus wählen'):'')+
    '<div class="dv-actions">'+button('wall','Zur Pinnwand')+button('reply',icon('MessageCircle')+' Antworten','primary')+'</div></div>';
@@ -162,9 +168,10 @@ const dvChat=(()=>{
  }
  async function operate(op){
   if(working)return;
+  if(op==='pin'){panel.close();group.open(active);return}
   if(op==='wall'||op==='reply'){goWall(op==='reply');return}
   if(op==='settings'){settings('',true);return}
-  if(op==='leave'&&!confirm('Dieses Gerät abmelden und Push ausschalten? Die bisherigen Nachrichten bleiben erhalten.'))return;
+  if(op==='leave'&&!confirm('Dieses Gerät abmelden, Standortfreigaben beenden und Push ausschalten? Die bisherigen Nachrichten bleiben erhalten.'))return;
   working=true;error.hidden=true;
   body.querySelectorAll('button,input,select').forEach(el=>el.disabled=true);
   let msg='';
@@ -187,6 +194,7 @@ const dvChat=(()=>{
    if(op==='test'){await sync();if(!state.device?.active)settings('Bitte aktiviere Push auf diesem Gerät erneut.',true)}
   }finally{working=false;body.querySelectorAll('button,input,select').forEach(el=>el.disabled=false)}
  }
+ $('#dvSelf').onchange=refreshForm;
  bell.onclick=()=>settings();
  $('#dvSettings').onclick=()=>settings('',true);
  body.addEventListener('change',e=>{if(e.target.id==='dvPreview')operate('preview')});
@@ -211,7 +219,7 @@ const dvChat=(()=>{
   out.hidden=err.hidden=true;
   if(i<0||!text){err.textContent='Bitte gib deinen Namen und eine Nachricht an.';err.hidden=false;return}
   if(push&&!canSend()){settings();return}
-  busy(form,true);who.disabled=form.elements.text.disabled=true;
+  busy(form,true);$('#dvSelf').disabled=who.disabled=form.elements.text.disabled=true;
   try{
    if(!state.device){
      await chat('join',{person:i});
@@ -221,10 +229,10 @@ const dvChat=(()=>{
    const payload={kind:'note',person:i,text};
    if(push){
     if(!retry||retry.text!==text||retry.person!==i)retry={text,person:i,id:crypto.randomUUID()};
-    Object.assign(payload,{push:true,requestId:retry.id});
+    Object.assign(payload,{push:true,requestId:retry.id,self:$('#dvSelf').checked});
    }
    const r=await api('add',payload);retry=null;
-   form.elements.text.value='';form.elements.text.oninput();
+   $('#dvSelf').checked=false;form.elements.text.value='';form.elements.text.oninput();
    const msg=!push?'Auf der Pinnwand geteilt.':r.repeat?'Bereits gespeichert. Kein zweiter Versand.':r.uncertain?'Gespeichert. Push-Status unklar.':!r.targets?'Gespeichert. Keine anderen Geräte mit aktivem Push.':
     'Gespeichert. Push-Dienst hat '+r.accepted+' von '+r.targets+' Meldungen angenommen.';
    toast(msg);out.textContent=msg;out.hidden=false;
@@ -242,7 +250,7 @@ const dvChat=(()=>{
  });
  // Keep status current when viewing the wall, without marking background messages as read.
  setInterval(()=>{if(!document.hidden&&!sending&&!working&&(location.hash==='#wand'||panel.open))sync()},12000);
- return {draw,pending,update(next){
+ return {draw,pending,settings,get:()=>state,update(next){
   if(!next||JSON.stringify(next)===JSON.stringify(state))return false;
   if(state.device&&!next.device)who.value='';
   state=next;

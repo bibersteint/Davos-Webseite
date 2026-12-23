@@ -247,7 +247,7 @@ function drawDays(){
   '<p class="agenda-item idea"><span>'+ideas[i]+'</span></p></div></div>';
  }).join('');
  const m=kind('spot')[0];
- $('#meeting').innerHTML='<div class="tagicon">'+icon('MapPin')+'</div><h3>Treffpunkt</h3>'+(m?'<p>'+esc(m.text)+(m.when?'<br>'+esc(m.when):'')+'</p>'+external(route(m.text),'Route öffnen')+' '+erase(m,'Treffpunkt'):'<p>Noch nicht vereinbart.</p>')+(m&&!permissions.spot?'':'<button class="plain" data-pop="spot">'+(m?'Ändern':'Festlegen')+'</button>');
+ $('#meeting').innerHTML='<div class="tagicon">'+icon('MapPin')+'</div><h3>Treffpunkt</h3>'+(m?'<p>'+esc(m.text)+(m.when?'<br>'+esc(m.when):'')+'</p>'+external(route(m.point?[m.point.lat,m.point.lng].join(','):m.text),'Route öffnen')+' '+erase(m,'Treffpunkt'):'<p>Noch nicht vereinbart.</p>')+(m&&!permissions.spot?'':'<button class="plain" data-pop="spot">'+(m?'Ändern':'Festlegen')+'</button>');
 }
 function drawPack(){
  const checked=kind('check').filter(x=>x.on&&x.person===person).map(x=>x.item);
@@ -305,13 +305,14 @@ async function sync(){
   if(changed||!ready||JSON.stringify(rows)!==JSON.stringify(data.rows)||JSON.stringify(permissions)!==JSON.stringify(data.permissions)){
     rows=data.rows;permissions=data.permissions||{};render();
   }
-  ready=true;$('#status').hidden=true;dvChat.pending();
+  ready=true;$('#status').hidden=true;dvChat.pending();group.synced();
  }catch{
   if(seq!==serial)return;
   $('#status').hidden=false;$('#status').textContent='Die gemeinsamen Einträge konnten nicht aktualisiert werden. Bitte prüfe die Verbindung.';
  }
 }
 $('#sync').onclick=()=>sync();setInterval(()=>{if(!document.hidden&&!sending&&!popup.open)sync()},60000);
+/* group map */
 render();sync();
 
 function modal(title,html,wide=false){
@@ -394,7 +395,7 @@ document.addEventListener('submit',async e=>{
    const value={kind:type,text:String(data.get('text')||'').trim(),person:Number(data.get('person'))};
    if(!value.text)throw Error('Bitte fülle das Textfeld aus.');
    if(type==='plan')Object.assign(value,{day:Number(data.get('day')),time:data.get('time'),place:data.get('place')});
-   if(type==='spot')value.when=data.get('when');
+   if(type==='spot'){value.when=data.get('when');const prev=kind('spot')[0];if(prev?.text===value.text&&prev.point)value.point=prev.point}
    if(type==='expense'){
     const amount=String(data.get('sum')).replace(',','.').trim();
     if(!/^\d{1,5}(\.\d{1,2})?$/.test(amount)||Number(amount)<=0)throw Error('Bitte einen positiven Betrag in CHF eingeben.');

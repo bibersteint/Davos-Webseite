@@ -8,6 +8,6 @@
   "scripts": {
     "build": "node scripts/generate-worker.mjs",
     "dev": "node scripts/generate-worker.mjs && node scripts/preview-davos.mjs",
-    "test": "node scripts/generate-worker.mjs && node scripts/check-davos.mjs && node scripts/check-ski-weather.mjs && node scripts/check-archive.mjs && node scripts/check-push.mjs"
+    "test": "node scripts/generate-worker.mjs && node scripts/check-davos.mjs && node scripts/check-ski-weather.mjs && node scripts/check-archive.mjs && node scripts/check-push.mjs && node scripts/check-map.mjs"
   }
 }

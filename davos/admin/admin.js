@@ -202,7 +202,7 @@ $('#items').onclick=e=>{
  }else if(button.dataset.edit){
   show('Treffpunkt ändern','<form id="edit"><label>Ort<input required name="text" maxlength="100"></label><label>Zeit (optional)<input name="when" maxlength="70"></label><div class="row"><button class="primary">Speichern</button></div></form>');
   const f=$('#edit');f.elements.text.value=r.text;f.elements.when.value=r.when;
-  f.onsubmit=ev=>{ev.preventDefault();modify('spot',{kind:'spot',stamp:r.stamp,text:f.elements.text.value,when:f.elements.when.value},'Treffpunkt geändert.')};
+  f.onsubmit=ev=>{ev.preventDefault();modify('spot',{kind:'spot',stamp:r.stamp,text:f.elements.text.value,when:f.elements.when.value,point:f.elements.text.value.trim()===r.text?r.point:undefined},'Treffpunkt geändert.')};
  }else{
   show(groups[r.kind][1]+' löschen?',(r.kind==='photo'?'<img src="'+source+'" alt="'+esc(desc)+'">':'')+'<p class="quoted">'+esc(desc)+'<br>'+esc(sub)+'</p><p>Dieser Eintrag wird für alle gelöscht. Du kannst das in der App nicht rückgängig machen.</p><div class="row"><button id="keep">Abbrechen</button><button class="remove" id="really">Endgültig löschen</button></div>');
   $('#keep').focus();$('#keep').onclick=()=>dialog.close();
